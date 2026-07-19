@@ -1,0 +1,8040 @@
+{
+ "model": "NexVeridian/Qwen3-Coder-Next-3bit",
+ "tag": "80b",
+ "n_layers": 48,
+ "num_experts": 512,
+ "top_k": 10,
+ "bytes_per_expert": 1373634,
+ "generated": "2026-07-19 15:30",
+ "tuning_regime": "blend",
+ "validation_regimes": [
+  "steady",
+  "cold_fill"
+ ],
+ "traces": {
+  "edit-big": {
+   "tokens": 301,
+   "source": "m2/pred_traces/80b/edit-big.npz"
+  },
+  "scratch": {
+   "tokens": 301,
+   "source": "m2/pred_traces/80b/scratch.npz"
+  }
+ },
+ "tau_semantics": "stage predicted expert iff rank < m AND softmax(d2 logits over all experts) >= tau; resident/in-flight/staged filtered at issue (v1 _pf_issue)",
+ "arrival_model": "issued at target-2 during that layer's MoE, usable at the target's miss check same token (1-layer arrival delay)",
+ "operating_points": {
+  "S303_cache18.61GiB": {
+   "slots_per_layer": 303,
+   "cache_gib": 18.61,
+   "coverage": 0.5918,
+   "baseline_misses_per_tok": {
+    "steady": {
+     "edit-big": 23.44,
+     "scratch": 17.46
+    },
+    "cold_fill": {
+     "edit-big": 34.29,
+     "scratch": 33.76
+    }
+   },
+   "max_hideable": {
+    "envelope": "m<=40, tau=0, all targets >= 2",
+    "hidden": 21848,
+    "misses": 28436,
+    "frac_of_misses": 0.7683
+   },
+   "pareto": [
+    {
+     "staged_mb_per_tok": 0.0,
+     "hidden_frac_of_max": 0.0,
+     "hidden_per_tok": 0.0
+    },
+    {
+     "staged_mb_per_tok": 0.96,
+     "hidden_frac_of_max": 0.0362,
+     "hidden_per_tok": 0.73
+    },
+    {
+     "staged_mb_per_tok": 2.76,
+     "hidden_frac_of_max": 0.0985,
+     "hidden_per_tok": 2.0
+    },
+    {
+     "staged_mb_per_tok": 5.08,
+     "hidden_frac_of_max": 0.1675,
+     "hidden_per_tok": 3.4
+    },
+    {
+     "staged_mb_per_tok": 7.29,
+     "hidden_frac_of_max": 0.2232,
+     "hidden_per_tok": 4.53
+    },
+    {
+     "staged_mb_per_tok": 11.03,
+     "hidden_frac_of_max": 0.2991,
+     "hidden_per_tok": 6.07
+    },
+    {
+     "staged_mb_per_tok": 15.17,
+     "hidden_frac_of_max": 0.368,
+     "hidden_per_tok": 7.47
+    },
+    {
+     "staged_mb_per_tok": 19.88,
+     "hidden_frac_of_max": 0.4288,
+     "hidden_per_tok": 8.71
+    },
+    {
+     "staged_mb_per_tok": 27.41,
+     "hidden_frac_of_max": 0.5006,
+     "hidden_per_tok": 10.17
+    },
+    {
+     "staged_mb_per_tok": 38.39,
+     "hidden_frac_of_max": 0.5791,
+     "hidden_per_tok": 11.76
+    },
+    {
+     "staged_mb_per_tok": 55.02,
+     "hidden_frac_of_max": 0.6623,
+     "hidden_per_tok": 13.45
+    },
+    {
+     "staged_mb_per_tok": 76.66,
+     "hidden_frac_of_max": 0.7372,
+     "hidden_per_tok": 14.97
+    },
+    {
+     "staged_mb_per_tok": 106.0,
+     "hidden_frac_of_max": 0.8049,
+     "hidden_per_tok": 16.34
+    },
+    {
+     "staged_mb_per_tok": 138.97,
+     "hidden_frac_of_max": 0.8559,
+     "hidden_per_tok": 17.38
+    },
+    {
+     "staged_mb_per_tok": 182.82,
+     "hidden_frac_of_max": 0.8992,
+     "hidden_per_tok": 18.26
+    },
+    {
+     "staged_mb_per_tok": 240.78,
+     "hidden_frac_of_max": 0.9386,
+     "hidden_per_tok": 19.06
+    },
+    {
+     "staged_mb_per_tok": 317.86,
+     "hidden_frac_of_max": 0.9752,
+     "hidden_per_tok": 19.8
+    },
+    {
+     "staged_mb_per_tok": 412.58,
+     "hidden_frac_of_max": 1.0,
+     "hidden_per_tok": 20.3
+    }
+   ],
+   "balanced": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 20.45,
+       "issued_per_tok": 50.04,
+       "pf_hits_per_tok": 12.95,
+       "precision": 0.2589,
+       "hidden_frac_of_misses": 0.6335,
+       "exposed_misses_per_tok": 7.49,
+       "prefetch_mb_per_tok": 65.55,
+       "exposed_miss_mb_per_tok": 9.82,
+       "total_ssd_mb_per_tok": 75.37
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 23.44,
+        "issued_per_tok": 53.78,
+        "pf_hits_per_tok": 14.0,
+        "precision": 0.2603,
+        "hidden_frac_of_misses": 0.5972,
+        "exposed_misses_per_tok": 9.44,
+        "prefetch_mb_per_tok": 70.45,
+        "exposed_miss_mb_per_tok": 12.36,
+        "total_ssd_mb_per_tok": 82.81
+       },
+       "scratch": {
+        "misses_per_tok": 17.46,
+        "issued_per_tok": 46.3,
+        "pf_hits_per_tok": 11.91,
+        "precision": 0.2572,
+        "hidden_frac_of_misses": 0.6822,
+        "exposed_misses_per_tok": 5.55,
+        "prefetch_mb_per_tok": 60.66,
+        "exposed_miss_mb_per_tok": 7.27,
+        "total_ssd_mb_per_tok": 67.92
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 34.02,
+       "issued_per_tok": 80.77,
+       "pf_hits_per_tok": 21.56,
+       "precision": 0.2669,
+       "hidden_frac_of_misses": 0.6336,
+       "exposed_misses_per_tok": 12.47,
+       "prefetch_mb_per_tok": 105.81,
+       "exposed_miss_mb_per_tok": 16.33,
+       "total_ssd_mb_per_tok": 122.15
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 34.29,
+        "issued_per_tok": 76.75,
+        "pf_hits_per_tok": 19.68,
+        "precision": 0.2565,
+        "hidden_frac_of_misses": 0.574,
+        "exposed_misses_per_tok": 14.61,
+        "prefetch_mb_per_tok": 100.54,
+        "exposed_miss_mb_per_tok": 19.14,
+        "total_ssd_mb_per_tok": 119.67
+       },
+       "scratch": {
+        "misses_per_tok": 33.76,
+        "issued_per_tok": 84.8,
+        "pf_hits_per_tok": 23.43,
+        "precision": 0.2763,
+        "hidden_frac_of_misses": 0.6941,
+        "exposed_misses_per_tok": 10.32,
+        "prefetch_mb_per_tok": 111.09,
+        "exposed_miss_mb_per_tok": 13.53,
+        "total_ssd_mb_per_tok": 124.62
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 20.45,
+     "issued_per_tok": 50.04,
+     "pf_hits_per_tok": 12.95,
+     "precision": 0.2589,
+     "hidden_frac_of_misses": 0.6335,
+     "exposed_misses_per_tok": 7.49,
+     "prefetch_mb_per_tok": 65.55,
+     "exposed_miss_mb_per_tok": 9.82,
+     "total_ssd_mb_per_tok": 75.37
+    },
+    "per_layer_expected": {
+     "2": {
+      "issued_per_tok": 2.02,
+      "hits_per_tok": 0.33,
+      "misses_per_tok": 1.52,
+      "precision": 0.161
+     },
+     "3": {
+      "issued_per_tok": 0.1,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.18,
+      "precision": 0.15
+     },
+     "4": {
+      "issued_per_tok": 0.74,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.23,
+      "precision": 0.152
+     },
+     "5": {
+      "issued_per_tok": 1.84,
+      "hits_per_tok": 0.42,
+      "misses_per_tok": 0.56,
+      "precision": 0.225
+     },
+     "6": {
+      "issued_per_tok": 2.49,
+      "hits_per_tok": 0.8,
+      "misses_per_tok": 1.01,
+      "precision": 0.323
+     },
+     "7": {
+      "issued_per_tok": 2.51,
+      "hits_per_tok": 0.66,
+      "misses_per_tok": 0.8,
+      "precision": 0.264
+     },
+     "8": {
+      "issued_per_tok": 0.78,
+      "hits_per_tok": 0.22,
+      "misses_per_tok": 0.34,
+      "precision": 0.277
+     },
+     "9": {
+      "issued_per_tok": 0.49,
+      "hits_per_tok": 0.08,
+      "misses_per_tok": 0.19,
+      "precision": 0.163
+     },
+     "10": {
+      "issued_per_tok": 0.88,
+      "hits_per_tok": 0.14,
+      "misses_per_tok": 0.23,
+      "precision": 0.16
+     },
+     "11": {
+      "issued_per_tok": 0.52,
+      "hits_per_tok": 0.1,
+      "misses_per_tok": 0.22,
+      "precision": 0.197
+     },
+     "12": {
+      "issued_per_tok": 0.47,
+      "hits_per_tok": 0.06,
+      "misses_per_tok": 0.11,
+      "precision": 0.133
+     },
+     "13": {
+      "issued_per_tok": 0.54,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.11,
+      "precision": 0.138
+     },
+     "14": {
+      "issued_per_tok": 0.72,
+      "hits_per_tok": 0.16,
+      "misses_per_tok": 0.23,
+      "precision": 0.226
+     },
+     "15": {
+      "issued_per_tok": 1.59,
+      "hits_per_tok": 0.47,
+      "misses_per_tok": 0.56,
+      "precision": 0.294
+     },
+     "16": {
+      "issued_per_tok": 1.12,
+      "hits_per_tok": 0.27,
+      "misses_per_tok": 0.34,
+      "precision": 0.24
+     },
+     "17": {
+      "issued_per_tok": 1.76,
+      "hits_per_tok": 0.55,
+      "misses_per_tok": 0.66,
+      "precision": 0.311
+     },
+     "18": {
+      "issued_per_tok": 3.23,
+      "hits_per_tok": 1.0,
+      "misses_per_tok": 1.12,
+      "precision": 0.309
+     },
+     "19": {
+      "issued_per_tok": 2.64,
+      "hits_per_tok": 0.72,
+      "misses_per_tok": 0.82,
+      "precision": 0.273
+     },
+     "20": {
+      "issued_per_tok": 1.03,
+      "hits_per_tok": 0.31,
+      "misses_per_tok": 0.41,
+      "precision": 0.303
+     },
+     "21": {
+      "issued_per_tok": 0.85,
+      "hits_per_tok": 0.12,
+      "misses_per_tok": 0.17,
+      "precision": 0.139
+     },
+     "22": {
+      "issued_per_tok": 0.91,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.18,
+      "precision": 0.123
+     },
+     "23": {
+      "issued_per_tok": 0.93,
+      "hits_per_tok": 0.22,
+      "misses_per_tok": 0.29,
+      "precision": 0.239
+     },
+     "24": {
+      "issued_per_tok": 1.0,
+      "hits_per_tok": 0.08,
+      "misses_per_tok": 0.1,
+      "precision": 0.083
+     },
+     "25": {
+      "issued_per_tok": 0.57,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.08,
+      "precision": 0.117
+     },
+     "26": {
+      "issued_per_tok": 0.82,
+      "hits_per_tok": 0.24,
+      "misses_per_tok": 0.28,
+      "precision": 0.289
+     },
+     "27": {
+      "issued_per_tok": 1.58,
+      "hits_per_tok": 0.45,
+      "misses_per_tok": 0.5,
+      "precision": 0.286
+     },
+     "28": {
+      "issued_per_tok": 0.86,
+      "hits_per_tok": 0.24,
+      "misses_per_tok": 0.31,
+      "precision": 0.277
+     },
+     "29": {
+      "issued_per_tok": 1.78,
+      "hits_per_tok": 0.57,
+      "misses_per_tok": 0.65,
+      "precision": 0.321
+     },
+     "30": {
+      "issued_per_tok": 2.26,
+      "hits_per_tok": 0.73,
+      "misses_per_tok": 0.86,
+      "precision": 0.324
+     },
+     "31": {
+      "issued_per_tok": 1.37,
+      "hits_per_tok": 0.52,
+      "misses_per_tok": 0.61,
+      "precision": 0.377
+     },
+     "32": {
+      "issued_per_tok": 0.67,
+      "hits_per_tok": 0.22,
+      "misses_per_tok": 0.25,
+      "precision": 0.325
+     },
+     "33": {
+      "issued_per_tok": 0.45,
+      "hits_per_tok": 0.1,
+      "misses_per_tok": 0.14,
+      "precision": 0.231
+     },
+     "34": {
+      "issued_per_tok": 0.19,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.009
+     },
+     "35": {
+      "issued_per_tok": 0.33,
+      "hits_per_tok": 0.14,
+      "misses_per_tok": 0.17,
+      "precision": 0.419
+     },
+     "36": {
+      "issued_per_tok": 0.28,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.006
+     },
+     "37": {
+      "issued_per_tok": 0.55,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.13,
+      "precision": 0.209
+     },
+     "38": {
+      "issued_per_tok": 0.72,
+      "hits_per_tok": 0.25,
+      "misses_per_tok": 0.27,
+      "precision": 0.345
+     },
+     "39": {
+      "issued_per_tok": 1.01,
+      "hits_per_tok": 0.31,
+      "misses_per_tok": 0.35,
+      "precision": 0.312
+     },
+     "40": {
+      "issued_per_tok": 0.86,
+      "hits_per_tok": 0.31,
+      "misses_per_tok": 0.37,
+      "precision": 0.355
+     },
+     "41": {
+      "issued_per_tok": 1.4,
+      "hits_per_tok": 0.39,
+      "misses_per_tok": 0.45,
+      "precision": 0.277
+     },
+     "42": {
+      "issued_per_tok": 0.71,
+      "hits_per_tok": 0.25,
+      "misses_per_tok": 0.35,
+      "precision": 0.357
+     },
+     "43": {
+      "issued_per_tok": 0.81,
+      "hits_per_tok": 0.23,
+      "misses_per_tok": 0.31,
+      "precision": 0.278
+     },
+     "44": {
+      "issued_per_tok": 0.96,
+      "hits_per_tok": 0.22,
+      "misses_per_tok": 0.32,
+      "precision": 0.225
+     },
+     "45": {
+      "issued_per_tok": 0.78,
+      "hits_per_tok": 0.2,
+      "misses_per_tok": 0.33,
+      "precision": 0.251
+     },
+     "46": {
+      "issued_per_tok": 0.87,
+      "hits_per_tok": 0.15,
+      "misses_per_tok": 0.24,
+      "precision": 0.174
+     },
+     "47": {
+      "issued_per_tok": 1.03,
+      "hits_per_tok": 0.24,
+      "misses_per_tok": 0.5,
+      "precision": 0.228
+     }
+    },
+    "per_layer": {
+     "0": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "1": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "2": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "3": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.01
+     },
+     "4": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "5": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "6": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "7": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.0
+     },
+     "8": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "9": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "10": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "11": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "12": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "13": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "14": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "15": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "16": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "17": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "18": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.005
+     },
+     "19": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.0
+     },
+     "20": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "21": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "22": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "23": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "24": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "25": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "26": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "27": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "28": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "29": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "30": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "31": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "32": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "33": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "34": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "35": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "36": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "37": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "38": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "39": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "40": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "41": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.005
+     },
+     "42": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "43": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "44": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "45": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "46": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "47": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     }
+    },
+    "target": ">=80% of max hideable",
+    "decoupled_estimate": {
+     "staged_mb_per_tok": 104.04,
+     "hidden_frac_of_max": 0.8011
+    }
+   },
+   "frugal": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 20.45,
+       "issued_per_tok": 20.34,
+       "pf_hits_per_tok": 10.25,
+       "precision": 0.5042,
+       "hidden_frac_of_misses": 0.5014,
+       "exposed_misses_per_tok": 10.19,
+       "prefetch_mb_per_tok": 26.64,
+       "exposed_miss_mb_per_tok": 13.35,
+       "total_ssd_mb_per_tok": 39.99
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 23.44,
+        "issued_per_tok": 23.71,
+        "pf_hits_per_tok": 11.0,
+        "precision": 0.4639,
+        "hidden_frac_of_misses": 0.4694,
+        "exposed_misses_per_tok": 12.44,
+        "prefetch_mb_per_tok": 31.07,
+        "exposed_miss_mb_per_tok": 16.29,
+        "total_ssd_mb_per_tok": 47.36
+       },
+       "scratch": {
+        "misses_per_tok": 17.46,
+        "issued_per_tok": 16.96,
+        "pf_hits_per_tok": 9.5,
+        "precision": 0.5605,
+        "hidden_frac_of_misses": 0.5444,
+        "exposed_misses_per_tok": 7.95,
+        "prefetch_mb_per_tok": 22.21,
+        "exposed_miss_mb_per_tok": 10.42,
+        "total_ssd_mb_per_tok": 32.63
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 34.02,
+       "issued_per_tok": 32.35,
+       "pf_hits_per_tok": 16.3,
+       "precision": 0.5038,
+       "hidden_frac_of_misses": 0.479,
+       "exposed_misses_per_tok": 17.73,
+       "prefetch_mb_per_tok": 42.38,
+       "exposed_miss_mb_per_tok": 23.22,
+       "total_ssd_mb_per_tok": 65.6
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 34.29,
+        "issued_per_tok": 32.75,
+        "pf_hits_per_tok": 14.81,
+        "precision": 0.4522,
+        "hidden_frac_of_misses": 0.4319,
+        "exposed_misses_per_tok": 19.48,
+        "prefetch_mb_per_tok": 42.9,
+        "exposed_miss_mb_per_tok": 25.52,
+        "total_ssd_mb_per_tok": 68.42
+       },
+       "scratch": {
+        "misses_per_tok": 33.76,
+        "issued_per_tok": 31.95,
+        "pf_hits_per_tok": 17.78,
+        "precision": 0.5567,
+        "hidden_frac_of_misses": 0.5269,
+        "exposed_misses_per_tok": 15.97,
+        "prefetch_mb_per_tok": 41.85,
+        "exposed_miss_mb_per_tok": 20.92,
+        "total_ssd_mb_per_tok": 62.77
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 20.45,
+     "issued_per_tok": 20.34,
+     "pf_hits_per_tok": 10.25,
+     "precision": 0.5042,
+     "hidden_frac_of_misses": 0.5014,
+     "exposed_misses_per_tok": 10.19,
+     "prefetch_mb_per_tok": 26.64,
+     "exposed_miss_mb_per_tok": 13.35,
+     "total_ssd_mb_per_tok": 39.99
+    },
+    "per_layer_expected": {
+     "2": {
+      "issued_per_tok": 0.35,
+      "hits_per_tok": 0.15,
+      "misses_per_tok": 1.52,
+      "precision": 0.442
+     },
+     "3": {
+      "issued_per_tok": 0.01,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.18,
+      "precision": 0.5
+     },
+     "4": {
+      "issued_per_tok": 0.2,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.23,
+      "precision": 0.364
+     },
+     "5": {
+      "issued_per_tok": 0.72,
+      "hits_per_tok": 0.32,
+      "misses_per_tok": 0.56,
+      "precision": 0.436
+     },
+     "6": {
+      "issued_per_tok": 1.2,
+      "hits_per_tok": 0.66,
+      "misses_per_tok": 1.01,
+      "precision": 0.55
+     },
+     "7": {
+      "issued_per_tok": 0.94,
+      "hits_per_tok": 0.5,
+      "misses_per_tok": 0.8,
+      "precision": 0.532
+     },
+     "8": {
+      "issued_per_tok": 0.34,
+      "hits_per_tok": 0.16,
+      "misses_per_tok": 0.34,
+      "precision": 0.471
+     },
+     "9": {
+      "issued_per_tok": 0.22,
+      "hits_per_tok": 0.06,
+      "misses_per_tok": 0.19,
+      "precision": 0.273
+     },
+     "10": {
+      "issued_per_tok": 0.26,
+      "hits_per_tok": 0.09,
+      "misses_per_tok": 0.23,
+      "precision": 0.359
+     },
+     "11": {
+      "issued_per_tok": 0.22,
+      "hits_per_tok": 0.08,
+      "misses_per_tok": 0.22,
+      "precision": 0.371
+     },
+     "12": {
+      "issued_per_tok": 0.15,
+      "hits_per_tok": 0.05,
+      "misses_per_tok": 0.11,
+      "precision": 0.33
+     },
+     "13": {
+      "issued_per_tok": 0.15,
+      "hits_per_tok": 0.04,
+      "misses_per_tok": 0.11,
+      "precision": 0.264
+     },
+     "14": {
+      "issued_per_tok": 0.27,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.23,
+      "precision": 0.422
+     },
+     "15": {
+      "issued_per_tok": 0.71,
+      "hits_per_tok": 0.38,
+      "misses_per_tok": 0.56,
+      "precision": 0.542
+     },
+     "16": {
+      "issued_per_tok": 0.37,
+      "hits_per_tok": 0.2,
+      "misses_per_tok": 0.34,
+      "precision": 0.536
+     },
+     "17": {
+      "issued_per_tok": 0.66,
+      "hits_per_tok": 0.41,
+      "misses_per_tok": 0.66,
+      "precision": 0.624
+     },
+     "18": {
+      "issued_per_tok": 1.36,
+      "hits_per_tok": 0.82,
+      "misses_per_tok": 1.12,
+      "precision": 0.6
+     },
+     "19": {
+      "issued_per_tok": 1.05,
+      "hits_per_tok": 0.6,
+      "misses_per_tok": 0.82,
+      "precision": 0.572
+     },
+     "20": {
+      "issued_per_tok": 0.48,
+      "hits_per_tok": 0.25,
+      "misses_per_tok": 0.41,
+      "precision": 0.526
+     },
+     "21": {
+      "issued_per_tok": 0.35,
+      "hits_per_tok": 0.09,
+      "misses_per_tok": 0.17,
+      "precision": 0.274
+     },
+     "22": {
+      "issued_per_tok": 0.37,
+      "hits_per_tok": 0.09,
+      "misses_per_tok": 0.18,
+      "precision": 0.245
+     },
+     "23": {
+      "issued_per_tok": 0.44,
+      "hits_per_tok": 0.18,
+      "misses_per_tok": 0.29,
+      "precision": 0.416
+     },
+     "24": {
+      "issued_per_tok": 0.08,
+      "hits_per_tok": 0.03,
+      "misses_per_tok": 0.1,
+      "precision": 0.333
+     },
+     "25": {
+      "issued_per_tok": 0.17,
+      "hits_per_tok": 0.05,
+      "misses_per_tok": 0.08,
+      "precision": 0.275
+     },
+     "26": {
+      "issued_per_tok": 0.39,
+      "hits_per_tok": 0.2,
+      "misses_per_tok": 0.28,
+      "precision": 0.511
+     },
+     "27": {
+      "issued_per_tok": 0.56,
+      "hits_per_tok": 0.34,
+      "misses_per_tok": 0.5,
+      "precision": 0.609
+     },
+     "28": {
+      "issued_per_tok": 0.5,
+      "hits_per_tok": 0.22,
+      "misses_per_tok": 0.31,
+      "precision": 0.44
+     },
+     "29": {
+      "issued_per_tok": 0.93,
+      "hits_per_tok": 0.48,
+      "misses_per_tok": 0.65,
+      "precision": 0.512
+     },
+     "30": {
+      "issued_per_tok": 1.14,
+      "hits_per_tok": 0.65,
+      "misses_per_tok": 0.86,
+      "precision": 0.572
+     },
+     "31": {
+      "issued_per_tok": 0.87,
+      "hits_per_tok": 0.47,
+      "misses_per_tok": 0.61,
+      "precision": 0.544
+     },
+     "32": {
+      "issued_per_tok": 0.41,
+      "hits_per_tok": 0.2,
+      "misses_per_tok": 0.25,
+      "precision": 0.48
+     },
+     "33": {
+      "issued_per_tok": 0.19,
+      "hits_per_tok": 0.09,
+      "misses_per_tok": 0.14,
+      "precision": 0.482
+     },
+     "34": {
+      "issued_per_tok": 0.11,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.016
+     },
+     "35": {
+      "issued_per_tok": 0.28,
+      "hits_per_tok": 0.14,
+      "misses_per_tok": 0.17,
+      "precision": 0.494
+     },
+     "36": {
+      "issued_per_tok": 0.09,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.018
+     },
+     "37": {
+      "issued_per_tok": 0.2,
+      "hits_per_tok": 0.09,
+      "misses_per_tok": 0.13,
+      "precision": 0.423
+     },
+     "38": {
+      "issued_per_tok": 0.34,
+      "hits_per_tok": 0.21,
+      "misses_per_tok": 0.27,
+      "precision": 0.632
+     },
+     "39": {
+      "issued_per_tok": 0.47,
+      "hits_per_tok": 0.28,
+      "misses_per_tok": 0.35,
+      "precision": 0.597
+     },
+     "40": {
+      "issued_per_tok": 0.52,
+      "hits_per_tok": 0.27,
+      "misses_per_tok": 0.37,
+      "precision": 0.509
+     },
+     "41": {
+      "issued_per_tok": 0.52,
+      "hits_per_tok": 0.31,
+      "misses_per_tok": 0.45,
+      "precision": 0.582
+     },
+     "42": {
+      "issued_per_tok": 0.43,
+      "hits_per_tok": 0.22,
+      "misses_per_tok": 0.35,
+      "precision": 0.514
+     },
+     "43": {
+      "issued_per_tok": 0.27,
+      "hits_per_tok": 0.15,
+      "misses_per_tok": 0.31,
+      "precision": 0.556
+     },
+     "44": {
+      "issued_per_tok": 0.31,
+      "hits_per_tok": 0.16,
+      "misses_per_tok": 0.32,
+      "precision": 0.511
+     },
+     "45": {
+      "issued_per_tok": 0.34,
+      "hits_per_tok": 0.15,
+      "misses_per_tok": 0.33,
+      "precision": 0.449
+     },
+     "46": {
+      "issued_per_tok": 0.14,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.24,
+      "precision": 0.537
+     },
+     "47": {
+      "issued_per_tok": 0.26,
+      "hits_per_tok": 0.14,
+      "misses_per_tok": 0.5,
+      "precision": 0.548
+     }
+    },
+    "per_layer": {
+     "0": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "1": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "2": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.03
+     },
+     "3": {
+      "enabled": true,
+      "m": 4,
+      "tau": 0.02
+     },
+     "4": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.01
+     },
+     "5": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "6": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "7": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "8": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "9": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.005
+     },
+     "10": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "11": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "12": {
+      "enabled": true,
+      "m": 6,
+      "tau": 0.0
+     },
+     "13": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.01
+     },
+     "14": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.01
+     },
+     "15": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "16": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "17": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "18": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "19": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "20": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "21": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "22": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "23": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "24": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.01
+     },
+     "25": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.005
+     },
+     "26": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "27": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "28": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "29": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "30": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "31": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "32": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "33": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "34": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "35": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "36": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "37": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "38": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "39": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "40": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "41": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "42": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.005
+     },
+     "43": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "44": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "45": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "46": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.01
+     },
+     "47": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.01
+     }
+    },
+    "target": ">=60% of max hideable",
+    "decoupled_estimate": {
+     "staged_mb_per_tok": 42.13,
+     "hidden_frac_of_max": 0.6011
+    }
+   },
+   "current_fixed_2k": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 20.45,
+       "issued_per_tok": 53.21,
+       "pf_hits_per_tok": 12.03,
+       "precision": 0.2261,
+       "hidden_frac_of_misses": 0.5884,
+       "exposed_misses_per_tok": 8.42,
+       "prefetch_mb_per_tok": 69.7,
+       "exposed_miss_mb_per_tok": 11.02,
+       "total_ssd_mb_per_tok": 80.72
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 23.44,
+        "issued_per_tok": 57.81,
+        "pf_hits_per_tok": 13.39,
+        "precision": 0.2316,
+        "hidden_frac_of_misses": 0.5714,
+        "exposed_misses_per_tok": 10.04,
+        "prefetch_mb_per_tok": 75.74,
+        "exposed_miss_mb_per_tok": 13.16,
+        "total_ssd_mb_per_tok": 88.89
+       },
+       "scratch": {
+        "misses_per_tok": 17.46,
+        "issued_per_tok": 48.6,
+        "pf_hits_per_tok": 10.67,
+        "precision": 0.2196,
+        "hidden_frac_of_misses": 0.6112,
+        "exposed_misses_per_tok": 6.79,
+        "prefetch_mb_per_tok": 63.66,
+        "exposed_miss_mb_per_tok": 8.89,
+        "total_ssd_mb_per_tok": 72.55
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 34.02,
+       "issued_per_tok": 91.38,
+       "pf_hits_per_tok": 20.8,
+       "precision": 0.2276,
+       "hidden_frac_of_misses": 0.6112,
+       "exposed_misses_per_tok": 13.23,
+       "prefetch_mb_per_tok": 119.7,
+       "exposed_miss_mb_per_tok": 17.33,
+       "total_ssd_mb_per_tok": 137.03
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 34.29,
+        "issued_per_tok": 86.36,
+        "pf_hits_per_tok": 19.24,
+        "precision": 0.2227,
+        "hidden_frac_of_misses": 0.561,
+        "exposed_misses_per_tok": 15.05,
+        "prefetch_mb_per_tok": 113.14,
+        "exposed_miss_mb_per_tok": 19.72,
+        "total_ssd_mb_per_tok": 132.86
+       },
+       "scratch": {
+        "misses_per_tok": 33.76,
+        "issued_per_tok": 96.39,
+        "pf_hits_per_tok": 22.35,
+        "precision": 0.2319,
+        "hidden_frac_of_misses": 0.6623,
+        "exposed_misses_per_tok": 11.4,
+        "prefetch_mb_per_tok": 126.27,
+        "exposed_miss_mb_per_tok": 14.94,
+        "total_ssd_mb_per_tok": 141.21
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 20.45,
+     "issued_per_tok": 53.21,
+     "pf_hits_per_tok": 12.03,
+     "precision": 0.2261,
+     "hidden_frac_of_misses": 0.5884,
+     "exposed_misses_per_tok": 8.42,
+     "prefetch_mb_per_tok": 69.7,
+     "exposed_miss_mb_per_tok": 11.02,
+     "total_ssd_mb_per_tok": 80.72
+    },
+    "per_layer_expected": {
+     "4": {
+      "issued_per_tok": 1.97,
+      "hits_per_tok": 0.14,
+      "misses_per_tok": 0.23,
+      "precision": 0.073
+     },
+     "5": {
+      "issued_per_tok": 2.54,
+      "hits_per_tok": 0.45,
+      "misses_per_tok": 0.56,
+      "precision": 0.177
+     },
+     "6": {
+      "issued_per_tok": 2.51,
+      "hits_per_tok": 0.8,
+      "misses_per_tok": 1.01,
+      "precision": 0.319
+     },
+     "7": {
+      "issued_per_tok": 2.05,
+      "hits_per_tok": 0.61,
+      "misses_per_tok": 0.8,
+      "precision": 0.299
+     },
+     "8": {
+      "issued_per_tok": 1.16,
+      "hits_per_tok": 0.24,
+      "misses_per_tok": 0.34,
+      "precision": 0.205
+     },
+     "9": {
+      "issued_per_tok": 1.1,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.19,
+      "precision": 0.101
+     },
+     "10": {
+      "issued_per_tok": 1.32,
+      "hits_per_tok": 0.15,
+      "misses_per_tok": 0.23,
+      "precision": 0.115
+     },
+     "11": {
+      "issued_per_tok": 1.3,
+      "hits_per_tok": 0.14,
+      "misses_per_tok": 0.22,
+      "precision": 0.109
+     },
+     "12": {
+      "issued_per_tok": 1.14,
+      "hits_per_tok": 0.08,
+      "misses_per_tok": 0.11,
+      "precision": 0.068
+     },
+     "13": {
+      "issued_per_tok": 1.22,
+      "hits_per_tok": 0.09,
+      "misses_per_tok": 0.11,
+      "precision": 0.072
+     },
+     "14": {
+      "issued_per_tok": 1.04,
+      "hits_per_tok": 0.17,
+      "misses_per_tok": 0.23,
+      "precision": 0.167
+     },
+     "15": {
+      "issued_per_tok": 1.61,
+      "hits_per_tok": 0.47,
+      "misses_per_tok": 0.56,
+      "precision": 0.29
+     },
+     "16": {
+      "issued_per_tok": 1.13,
+      "hits_per_tok": 0.27,
+      "misses_per_tok": 0.34,
+      "precision": 0.238
+     },
+     "17": {
+      "issued_per_tok": 1.79,
+      "hits_per_tok": 0.55,
+      "misses_per_tok": 0.66,
+      "precision": 0.308
+     },
+     "18": {
+      "issued_per_tok": 2.69,
+      "hits_per_tok": 0.96,
+      "misses_per_tok": 1.12,
+      "precision": 0.357
+     },
+     "19": {
+      "issued_per_tok": 2.15,
+      "hits_per_tok": 0.68,
+      "misses_per_tok": 0.82,
+      "precision": 0.316
+     },
+     "20": {
+      "issued_per_tok": 1.41,
+      "hits_per_tok": 0.33,
+      "misses_per_tok": 0.41,
+      "precision": 0.233
+     },
+     "21": {
+      "issued_per_tok": 1.15,
+      "hits_per_tok": 0.13,
+      "misses_per_tok": 0.17,
+      "precision": 0.114
+     },
+     "22": {
+      "issued_per_tok": 1.26,
+      "hits_per_tok": 0.12,
+      "misses_per_tok": 0.18,
+      "precision": 0.095
+     },
+     "23": {
+      "issued_per_tok": 1.3,
+      "hits_per_tok": 0.23,
+      "misses_per_tok": 0.29,
+      "precision": 0.18
+     },
+     "24": {
+      "issued_per_tok": 1.03,
+      "hits_per_tok": 0.08,
+      "misses_per_tok": 0.1,
+      "precision": 0.081
+     },
+     "25": {
+      "issued_per_tok": 0.89,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.08,
+      "precision": 0.077
+     },
+     "26": {
+      "issued_per_tok": 1.1,
+      "hits_per_tok": 0.25,
+      "misses_per_tok": 0.28,
+      "precision": 0.231
+     },
+     "27": {
+      "issued_per_tok": 1.6,
+      "hits_per_tok": 0.45,
+      "misses_per_tok": 0.5,
+      "precision": 0.281
+     },
+     "28": {
+      "issued_per_tok": 1.15,
+      "hits_per_tok": 0.25,
+      "misses_per_tok": 0.31,
+      "precision": 0.22
+     },
+     "29": {
+      "issued_per_tok": 1.81,
+      "hits_per_tok": 0.57,
+      "misses_per_tok": 0.65,
+      "precision": 0.314
+     },
+     "30": {
+      "issued_per_tok": 2.29,
+      "hits_per_tok": 0.73,
+      "misses_per_tok": 0.86,
+      "precision": 0.32
+     },
+     "31": {
+      "issued_per_tok": 1.73,
+      "hits_per_tok": 0.54,
+      "misses_per_tok": 0.61,
+      "precision": 0.312
+     },
+     "32": {
+      "issued_per_tok": 0.96,
+      "hits_per_tok": 0.23,
+      "misses_per_tok": 0.25,
+      "precision": 0.239
+     },
+     "33": {
+      "issued_per_tok": 0.65,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.14,
+      "precision": 0.169
+     },
+     "34": {
+      "issued_per_tok": 0.53,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.003
+     },
+     "35": {
+      "issued_per_tok": 0.74,
+      "hits_per_tok": 0.15,
+      "misses_per_tok": 0.17,
+      "precision": 0.201
+     },
+     "36": {
+      "issued_per_tok": 0.43,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.004
+     },
+     "37": {
+      "issued_per_tok": 0.56,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.13,
+      "precision": 0.201
+     },
+     "38": {
+      "issued_per_tok": 0.73,
+      "hits_per_tok": 0.25,
+      "misses_per_tok": 0.27,
+      "precision": 0.339
+     },
+     "39": {
+      "issued_per_tok": 1.03,
+      "hits_per_tok": 0.32,
+      "misses_per_tok": 0.35,
+      "precision": 0.306
+     },
+     "40": {
+      "issued_per_tok": 1.17,
+      "hits_per_tok": 0.33,
+      "misses_per_tok": 0.37,
+      "precision": 0.278
+     },
+     "41": {
+      "issued_per_tok": 1.16,
+      "hits_per_tok": 0.37,
+      "misses_per_tok": 0.45,
+      "precision": 0.315
+     },
+     "42": {
+      "issued_per_tok": 0.97,
+      "hits_per_tok": 0.27,
+      "misses_per_tok": 0.35,
+      "precision": 0.28
+     },
+     "43": {
+      "issued_per_tok": 0.85,
+      "hits_per_tok": 0.23,
+      "misses_per_tok": 0.31,
+      "precision": 0.269
+     }
+    },
+    "per_layer": {
+     "0": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "1": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "2": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "3": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "4": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "5": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "6": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "7": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "8": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "9": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "10": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "11": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "12": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "13": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "14": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "15": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "16": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "17": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "18": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "19": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "20": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "21": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "22": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "23": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "24": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "25": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "26": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "27": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "28": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "29": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "30": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "31": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "32": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "33": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "34": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "35": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "36": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "37": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "38": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "39": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "40": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "41": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "42": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "43": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "44": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "45": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "46": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "47": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     }
+    }
+   },
+   "no_prefetch": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 20.45,
+       "issued_per_tok": 0.0,
+       "pf_hits_per_tok": 0.0,
+       "precision": null,
+       "hidden_frac_of_misses": 0.0,
+       "exposed_misses_per_tok": 20.45,
+       "prefetch_mb_per_tok": 0.0,
+       "exposed_miss_mb_per_tok": 26.79,
+       "total_ssd_mb_per_tok": 26.79
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 23.44,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 23.44,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 30.7,
+        "total_ssd_mb_per_tok": 30.7
+       },
+       "scratch": {
+        "misses_per_tok": 17.46,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 17.46,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 22.87,
+        "total_ssd_mb_per_tok": 22.87
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 34.02,
+       "issued_per_tok": 0.0,
+       "pf_hits_per_tok": 0.0,
+       "precision": null,
+       "hidden_frac_of_misses": 0.0,
+       "exposed_misses_per_tok": 34.02,
+       "prefetch_mb_per_tok": 0.0,
+       "exposed_miss_mb_per_tok": 44.57,
+       "total_ssd_mb_per_tok": 44.57
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 34.29,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 34.29,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 44.92,
+        "total_ssd_mb_per_tok": 44.92
+       },
+       "scratch": {
+        "misses_per_tok": 33.76,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 33.76,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 44.22,
+        "total_ssd_mb_per_tok": 44.22
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 20.45,
+     "issued_per_tok": 0.0,
+     "pf_hits_per_tok": 0.0,
+     "precision": null,
+     "hidden_frac_of_misses": 0.0,
+     "exposed_misses_per_tok": 20.45,
+     "prefetch_mb_per_tok": 0.0,
+     "exposed_miss_mb_per_tok": 26.79,
+     "total_ssd_mb_per_tok": 26.79
+    }
+   }
+  },
+  "S325_cache20GiB": {
+   "slots_per_layer": 325,
+   "cache_gib": 20.0,
+   "coverage": 0.6348,
+   "baseline_misses_per_tok": {
+    "steady": {
+     "edit-big": 17.18,
+     "scratch": 12.61
+    },
+    "cold_fill": {
+     "edit-big": 32.76,
+     "scratch": 32.82
+    }
+   },
+   "max_hideable": {
+    "envelope": "m<=40, tau=0, all targets >= 2",
+    "hidden": 18778,
+    "misses": 24511,
+    "frac_of_misses": 0.7661
+   },
+   "pareto": [
+    {
+     "staged_mb_per_tok": 0.0,
+     "hidden_frac_of_max": 0.0,
+     "hidden_per_tok": 0.0
+    },
+    {
+     "staged_mb_per_tok": 0.78,
+     "hidden_frac_of_max": 0.0341,
+     "hidden_per_tok": 0.6
+    },
+    {
+     "staged_mb_per_tok": 2.43,
+     "hidden_frac_of_max": 0.1002,
+     "hidden_per_tok": 1.75
+    },
+    {
+     "staged_mb_per_tok": 4.67,
+     "hidden_frac_of_max": 0.1758,
+     "hidden_per_tok": 3.07
+    },
+    {
+     "staged_mb_per_tok": 6.5,
+     "hidden_frac_of_max": 0.2276,
+     "hidden_per_tok": 3.97
+    },
+    {
+     "staged_mb_per_tok": 9.25,
+     "hidden_frac_of_max": 0.2907,
+     "hidden_per_tok": 5.07
+    },
+    {
+     "staged_mb_per_tok": 12.9,
+     "hidden_frac_of_max": 0.3612,
+     "hidden_per_tok": 6.3
+    },
+    {
+     "staged_mb_per_tok": 16.76,
+     "hidden_frac_of_max": 0.4192,
+     "hidden_per_tok": 7.32
+    },
+    {
+     "staged_mb_per_tok": 22.79,
+     "hidden_frac_of_max": 0.4875,
+     "hidden_per_tok": 8.51
+    },
+    {
+     "staged_mb_per_tok": 31.63,
+     "hidden_frac_of_max": 0.562,
+     "hidden_per_tok": 9.81
+    },
+    {
+     "staged_mb_per_tok": 45.57,
+     "hidden_frac_of_max": 0.6448,
+     "hidden_per_tok": 11.25
+    },
+    {
+     "staged_mb_per_tok": 64.99,
+     "hidden_frac_of_max": 0.7252,
+     "hidden_per_tok": 12.66
+    },
+    {
+     "staged_mb_per_tok": 90.35,
+     "hidden_frac_of_max": 0.7934,
+     "hidden_per_tok": 13.85
+    },
+    {
+     "staged_mb_per_tok": 118.86,
+     "hidden_frac_of_max": 0.846,
+     "hidden_per_tok": 14.76
+    },
+    {
+     "staged_mb_per_tok": 159.78,
+     "hidden_frac_of_max": 0.8941,
+     "hidden_per_tok": 15.6
+    },
+    {
+     "staged_mb_per_tok": 211.83,
+     "hidden_frac_of_max": 0.9353,
+     "hidden_per_tok": 16.32
+    },
+    {
+     "staged_mb_per_tok": 283.97,
+     "hidden_frac_of_max": 0.9738,
+     "hidden_per_tok": 16.99
+    },
+    {
+     "staged_mb_per_tok": 377.63,
+     "hidden_frac_of_max": 1.0,
+     "hidden_per_tok": 17.45
+    }
+   ],
+   "balanced": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 14.9,
+       "issued_per_tok": 39.03,
+       "pf_hits_per_tok": 9.25,
+       "precision": 0.237,
+       "hidden_frac_of_misses": 0.6209,
+       "exposed_misses_per_tok": 5.65,
+       "prefetch_mb_per_tok": 51.13,
+       "exposed_miss_mb_per_tok": 7.4,
+       "total_ssd_mb_per_tok": 58.52
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 17.18,
+        "issued_per_tok": 41.58,
+        "pf_hits_per_tok": 10.18,
+        "precision": 0.2449,
+        "hidden_frac_of_misses": 0.5928,
+        "exposed_misses_per_tok": 6.99,
+        "prefetch_mb_per_tok": 54.48,
+        "exposed_miss_mb_per_tok": 9.16,
+        "total_ssd_mb_per_tok": 63.64
+       },
+       "scratch": {
+        "misses_per_tok": 12.61,
+        "issued_per_tok": 36.47,
+        "pf_hits_per_tok": 8.32,
+        "precision": 0.228,
+        "hidden_frac_of_misses": 0.6592,
+        "exposed_misses_per_tok": 4.3,
+        "prefetch_mb_per_tok": 47.78,
+        "exposed_miss_mb_per_tok": 5.63,
+        "total_ssd_mb_per_tok": 53.41
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 32.79,
+       "issued_per_tok": 78.69,
+       "pf_hits_per_tok": 20.92,
+       "precision": 0.2659,
+       "hidden_frac_of_misses": 0.638,
+       "exposed_misses_per_tok": 11.87,
+       "prefetch_mb_per_tok": 103.08,
+       "exposed_miss_mb_per_tok": 15.55,
+       "total_ssd_mb_per_tok": 118.63
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 32.76,
+        "issued_per_tok": 74.58,
+        "pf_hits_per_tok": 19.0,
+        "precision": 0.2548,
+        "hidden_frac_of_misses": 0.58,
+        "exposed_misses_per_tok": 13.76,
+        "prefetch_mb_per_tok": 97.7,
+        "exposed_miss_mb_per_tok": 18.02,
+        "total_ssd_mb_per_tok": 115.73
+       },
+       "scratch": {
+        "misses_per_tok": 32.82,
+        "issued_per_tok": 82.79,
+        "pf_hits_per_tok": 22.84,
+        "precision": 0.2759,
+        "hidden_frac_of_misses": 0.6958,
+        "exposed_misses_per_tok": 9.98,
+        "prefetch_mb_per_tok": 108.46,
+        "exposed_miss_mb_per_tok": 13.08,
+        "total_ssd_mb_per_tok": 121.54
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 14.9,
+     "issued_per_tok": 39.03,
+     "pf_hits_per_tok": 9.25,
+     "precision": 0.237,
+     "hidden_frac_of_misses": 0.6209,
+     "exposed_misses_per_tok": 5.65,
+     "prefetch_mb_per_tok": 51.13,
+     "exposed_miss_mb_per_tok": 7.4,
+     "total_ssd_mb_per_tok": 58.52
+    },
+    "per_layer_expected": {
+     "2": {
+      "issued_per_tok": 1.73,
+      "hits_per_tok": 0.29,
+      "misses_per_tok": 1.28,
+      "precision": 0.166
+     },
+     "3": {
+      "issued_per_tok": 0.06,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "4": {
+      "issued_per_tok": 0.51,
+      "hits_per_tok": 0.04,
+      "misses_per_tok": 0.08,
+      "precision": 0.071
+     },
+     "5": {
+      "issued_per_tok": 1.52,
+      "hits_per_tok": 0.34,
+      "misses_per_tok": 0.46,
+      "precision": 0.225
+     },
+     "6": {
+      "issued_per_tok": 2.12,
+      "hits_per_tok": 0.71,
+      "misses_per_tok": 0.9,
+      "precision": 0.333
+     },
+     "7": {
+      "issued_per_tok": 2.05,
+      "hits_per_tok": 0.55,
+      "misses_per_tok": 0.67,
+      "precision": 0.266
+     },
+     "8": {
+      "issued_per_tok": 0.48,
+      "hits_per_tok": 0.1,
+      "misses_per_tok": 0.17,
+      "precision": 0.202
+     },
+     "9": {
+      "issued_per_tok": 0.37,
+      "hits_per_tok": 0.05,
+      "misses_per_tok": 0.12,
+      "precision": 0.124
+     },
+     "10": {
+      "issued_per_tok": 0.75,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.17,
+      "precision": 0.141
+     },
+     "11": {
+      "issued_per_tok": 0.75,
+      "hits_per_tok": 0.09,
+      "misses_per_tok": 0.18,
+      "precision": 0.121
+     },
+     "12": {
+      "issued_per_tok": 0.3,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.016
+     },
+     "13": {
+      "issued_per_tok": 0.42,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.01,
+      "precision": 0.02
+     },
+     "14": {
+      "issued_per_tok": 0.59,
+      "hits_per_tok": 0.12,
+      "misses_per_tok": 0.18,
+      "precision": 0.21
+     },
+     "15": {
+      "issued_per_tok": 1.28,
+      "hits_per_tok": 0.38,
+      "misses_per_tok": 0.46,
+      "precision": 0.297
+     },
+     "16": {
+      "issued_per_tok": 0.81,
+      "hits_per_tok": 0.17,
+      "misses_per_tok": 0.22,
+      "precision": 0.21
+     },
+     "17": {
+      "issued_per_tok": 1.41,
+      "hits_per_tok": 0.44,
+      "misses_per_tok": 0.54,
+      "precision": 0.312
+     },
+     "18": {
+      "issued_per_tok": 2.7,
+      "hits_per_tok": 0.86,
+      "misses_per_tok": 0.96,
+      "precision": 0.318
+     },
+     "19": {
+      "issued_per_tok": 2.19,
+      "hits_per_tok": 0.61,
+      "misses_per_tok": 0.69,
+      "precision": 0.28
+     },
+     "20": {
+      "issued_per_tok": 0.96,
+      "hits_per_tok": 0.22,
+      "misses_per_tok": 0.26,
+      "precision": 0.227
+     },
+     "21": {
+      "issued_per_tok": 0.66,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.1,
+      "precision": 0.108
+     },
+     "22": {
+      "issued_per_tok": 0.75,
+      "hits_per_tok": 0.08,
+      "misses_per_tok": 0.13,
+      "precision": 0.107
+     },
+     "23": {
+      "issued_per_tok": 0.68,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.15,
+      "precision": 0.16
+     },
+     "24": {
+      "issued_per_tok": 0.73,
+      "hits_per_tok": 0.03,
+      "misses_per_tok": 0.04,
+      "precision": 0.038
+     },
+     "25": {
+      "issued_per_tok": 0.44,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.01,
+      "precision": 0.015
+     },
+     "26": {
+      "issued_per_tok": 0.54,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.13,
+      "precision": 0.2
+     },
+     "27": {
+      "issued_per_tok": 1.2,
+      "hits_per_tok": 0.32,
+      "misses_per_tok": 0.37,
+      "precision": 0.27
+     },
+     "28": {
+      "issued_per_tok": 0.62,
+      "hits_per_tok": 0.15,
+      "misses_per_tok": 0.19,
+      "precision": 0.245
+     },
+     "29": {
+      "issued_per_tok": 1.39,
+      "hits_per_tok": 0.44,
+      "misses_per_tok": 0.5,
+      "precision": 0.318
+     },
+     "30": {
+      "issued_per_tok": 1.83,
+      "hits_per_tok": 0.61,
+      "misses_per_tok": 0.73,
+      "precision": 0.335
+     },
+     "31": {
+      "issued_per_tok": 1.13,
+      "hits_per_tok": 0.45,
+      "misses_per_tok": 0.52,
+      "precision": 0.397
+     },
+     "32": {
+      "issued_per_tok": 0.45,
+      "hits_per_tok": 0.12,
+      "misses_per_tok": 0.14,
+      "precision": 0.262
+     },
+     "33": {
+      "issued_per_tok": 0.31,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.005
+     },
+     "34": {
+      "issued_per_tok": 0.19,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.009
+     },
+     "35": {
+      "issued_per_tok": 0.12,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "36": {
+      "issued_per_tok": 0.26,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.006
+     },
+     "37": {
+      "issued_per_tok": 0.4,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.013
+     },
+     "38": {
+      "issued_per_tok": 0.33,
+      "hits_per_tok": 0.1,
+      "misses_per_tok": 0.12,
+      "precision": 0.317
+     },
+     "39": {
+      "issued_per_tok": 0.7,
+      "hits_per_tok": 0.22,
+      "misses_per_tok": 0.24,
+      "precision": 0.313
+     },
+     "40": {
+      "issued_per_tok": 0.88,
+      "hits_per_tok": 0.24,
+      "misses_per_tok": 0.27,
+      "precision": 0.278
+     },
+     "41": {
+      "issued_per_tok": 1.08,
+      "hits_per_tok": 0.3,
+      "misses_per_tok": 0.35,
+      "precision": 0.279
+     },
+     "42": {
+      "issued_per_tok": 0.52,
+      "hits_per_tok": 0.16,
+      "misses_per_tok": 0.22,
+      "precision": 0.312
+     },
+     "43": {
+      "issued_per_tok": 0.59,
+      "hits_per_tok": 0.15,
+      "misses_per_tok": 0.21,
+      "precision": 0.254
+     },
+     "44": {
+      "issued_per_tok": 0.33,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.2,
+      "precision": 0.332
+     },
+     "45": {
+      "issued_per_tok": 0.58,
+      "hits_per_tok": 0.14,
+      "misses_per_tok": 0.22,
+      "precision": 0.244
+     },
+     "46": {
+      "issued_per_tok": 0.57,
+      "hits_per_tok": 0.08,
+      "misses_per_tok": 0.11,
+      "precision": 0.135
+     },
+     "47": {
+      "issued_per_tok": 0.74,
+      "hits_per_tok": 0.16,
+      "misses_per_tok": 0.35,
+      "precision": 0.214
+     }
+    },
+    "per_layer": {
+     "0": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "1": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "2": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "3": {
+      "enabled": true,
+      "m": 6,
+      "tau": 0.01
+     },
+     "4": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "5": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "6": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "7": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.0
+     },
+     "8": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "9": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "10": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "11": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "12": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "13": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "14": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "15": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "16": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "17": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "18": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.005
+     },
+     "19": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.0
+     },
+     "20": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "21": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "22": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "23": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "24": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "25": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "26": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "27": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "28": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "29": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "30": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "31": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "32": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "33": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "34": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "35": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "36": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "37": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "38": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "39": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "40": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "41": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.005
+     },
+     "42": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "43": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "44": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "45": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "46": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "47": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     }
+    },
+    "target": ">=80% of max hideable",
+    "decoupled_estimate": {
+     "staged_mb_per_tok": 93.48,
+     "hidden_frac_of_max": 0.8003
+    }
+   },
+   "frugal": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 14.9,
+       "issued_per_tok": 15.48,
+       "pf_hits_per_tok": 7.47,
+       "precision": 0.4825,
+       "hidden_frac_of_misses": 0.5013,
+       "exposed_misses_per_tok": 7.43,
+       "prefetch_mb_per_tok": 20.27,
+       "exposed_miss_mb_per_tok": 9.73,
+       "total_ssd_mb_per_tok": 30.0
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 17.18,
+        "issued_per_tok": 18.04,
+        "pf_hits_per_tok": 8.16,
+        "precision": 0.452,
+        "hidden_frac_of_misses": 0.4749,
+        "exposed_misses_per_tok": 9.02,
+        "prefetch_mb_per_tok": 23.64,
+        "exposed_miss_mb_per_tok": 11.82,
+        "total_ssd_mb_per_tok": 35.45
+       },
+       "scratch": {
+        "misses_per_tok": 12.61,
+        "issued_per_tok": 12.91,
+        "pf_hits_per_tok": 6.78,
+        "precision": 0.5251,
+        "hidden_frac_of_misses": 0.5373,
+        "exposed_misses_per_tok": 5.84,
+        "prefetch_mb_per_tok": 16.91,
+        "exposed_miss_mb_per_tok": 7.65,
+        "total_ssd_mb_per_tok": 24.55
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 32.79,
+       "issued_per_tok": 31.23,
+       "pf_hits_per_tok": 15.74,
+       "precision": 0.5042,
+       "hidden_frac_of_misses": 0.4801,
+       "exposed_misses_per_tok": 17.05,
+       "prefetch_mb_per_tok": 40.91,
+       "exposed_miss_mb_per_tok": 22.33,
+       "total_ssd_mb_per_tok": 63.24
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 32.76,
+        "issued_per_tok": 31.29,
+        "pf_hits_per_tok": 14.22,
+        "precision": 0.4543,
+        "hidden_frac_of_misses": 0.4339,
+        "exposed_misses_per_tok": 18.55,
+        "prefetch_mb_per_tok": 40.99,
+        "exposed_miss_mb_per_tok": 24.3,
+        "total_ssd_mb_per_tok": 65.28
+       },
+       "scratch": {
+        "misses_per_tok": 32.82,
+        "issued_per_tok": 31.17,
+        "pf_hits_per_tok": 17.27,
+        "precision": 0.5541,
+        "hidden_frac_of_misses": 0.5263,
+        "exposed_misses_per_tok": 15.55,
+        "prefetch_mb_per_tok": 40.84,
+        "exposed_miss_mb_per_tok": 20.37,
+        "total_ssd_mb_per_tok": 61.21
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 14.9,
+     "issued_per_tok": 15.48,
+     "pf_hits_per_tok": 7.47,
+     "precision": 0.4825,
+     "hidden_frac_of_misses": 0.5013,
+     "exposed_misses_per_tok": 7.43,
+     "prefetch_mb_per_tok": 20.27,
+     "exposed_miss_mb_per_tok": 9.73,
+     "total_ssd_mb_per_tok": 30.0
+    },
+    "per_layer_expected": {
+     "2": {
+      "issued_per_tok": 0.29,
+      "hits_per_tok": 0.14,
+      "misses_per_tok": 1.28,
+      "precision": 0.469
+     },
+     "3": {
+      "issued_per_tok": 0.0,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "4": {
+      "issued_per_tok": 0.12,
+      "hits_per_tok": 0.02,
+      "misses_per_tok": 0.08,
+      "precision": 0.178
+     },
+     "5": {
+      "issued_per_tok": 0.58,
+      "hits_per_tok": 0.26,
+      "misses_per_tok": 0.46,
+      "precision": 0.453
+     },
+     "6": {
+      "issued_per_tok": 1.35,
+      "hits_per_tok": 0.68,
+      "misses_per_tok": 0.9,
+      "precision": 0.499
+     },
+     "7": {
+      "issued_per_tok": 0.75,
+      "hits_per_tok": 0.41,
+      "misses_per_tok": 0.67,
+      "precision": 0.546
+     },
+     "8": {
+      "issued_per_tok": 0.19,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.17,
+      "precision": 0.357
+     },
+     "9": {
+      "issued_per_tok": 0.06,
+      "hits_per_tok": 0.02,
+      "misses_per_tok": 0.12,
+      "precision": 0.389
+     },
+     "10": {
+      "issued_per_tok": 0.21,
+      "hits_per_tok": 0.06,
+      "misses_per_tok": 0.17,
+      "precision": 0.312
+     },
+     "11": {
+      "issued_per_tok": 0.17,
+      "hits_per_tok": 0.06,
+      "misses_per_tok": 0.18,
+      "precision": 0.352
+     },
+     "12": {
+      "issued_per_tok": 0.06,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.053
+     },
+     "13": {
+      "issued_per_tok": 0.07,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.01,
+      "precision": 0.024
+     },
+     "14": {
+      "issued_per_tok": 0.22,
+      "hits_per_tok": 0.08,
+      "misses_per_tok": 0.18,
+      "precision": 0.378
+     },
+     "15": {
+      "issued_per_tok": 0.58,
+      "hits_per_tok": 0.32,
+      "misses_per_tok": 0.46,
+      "precision": 0.546
+     },
+     "16": {
+      "issued_per_tok": 0.26,
+      "hits_per_tok": 0.12,
+      "misses_per_tok": 0.22,
+      "precision": 0.475
+     },
+     "17": {
+      "issued_per_tok": 0.52,
+      "hits_per_tok": 0.33,
+      "misses_per_tok": 0.54,
+      "precision": 0.629
+     },
+     "18": {
+      "issued_per_tok": 1.15,
+      "hits_per_tok": 0.71,
+      "misses_per_tok": 0.96,
+      "precision": 0.618
+     },
+     "19": {
+      "issued_per_tok": 0.87,
+      "hits_per_tok": 0.51,
+      "misses_per_tok": 0.69,
+      "precision": 0.583
+     },
+     "20": {
+      "issued_per_tok": 0.26,
+      "hits_per_tok": 0.16,
+      "misses_per_tok": 0.26,
+      "precision": 0.599
+     },
+     "21": {
+      "issued_per_tok": 0.26,
+      "hits_per_tok": 0.06,
+      "misses_per_tok": 0.1,
+      "precision": 0.221
+     },
+     "22": {
+      "issued_per_tok": 0.29,
+      "hits_per_tok": 0.06,
+      "misses_per_tok": 0.13,
+      "precision": 0.216
+     },
+     "23": {
+      "issued_per_tok": 0.3,
+      "hits_per_tok": 0.1,
+      "misses_per_tok": 0.15,
+      "precision": 0.32
+     },
+     "24": {
+      "issued_per_tok": 0.05,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.04,
+      "precision": 0.219
+     },
+     "25": {
+      "issued_per_tok": 0.11,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.01,
+      "precision": 0.015
+     },
+     "26": {
+      "issued_per_tok": 0.24,
+      "hits_per_tok": 0.1,
+      "misses_per_tok": 0.13,
+      "precision": 0.395
+     },
+     "27": {
+      "issued_per_tok": 0.42,
+      "hits_per_tok": 0.25,
+      "misses_per_tok": 0.37,
+      "precision": 0.593
+     },
+     "28": {
+      "issued_per_tok": 0.34,
+      "hits_per_tok": 0.14,
+      "misses_per_tok": 0.19,
+      "precision": 0.403
+     },
+     "29": {
+      "issued_per_tok": 0.74,
+      "hits_per_tok": 0.37,
+      "misses_per_tok": 0.5,
+      "precision": 0.499
+     },
+     "30": {
+      "issued_per_tok": 0.93,
+      "hits_per_tok": 0.55,
+      "misses_per_tok": 0.73,
+      "precision": 0.595
+     },
+     "31": {
+      "issued_per_tok": 0.71,
+      "hits_per_tok": 0.4,
+      "misses_per_tok": 0.52,
+      "precision": 0.56
+     },
+     "32": {
+      "issued_per_tok": 0.27,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.14,
+      "precision": 0.394
+     },
+     "33": {
+      "issued_per_tok": 0.09,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.018
+     },
+     "34": {
+      "issued_per_tok": 0.1,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.016
+     },
+     "35": {
+      "issued_per_tok": 0.07,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "36": {
+      "issued_per_tok": 0.09,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.018
+     },
+     "37": {
+      "issued_per_tok": 0.11,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.047
+     },
+     "38": {
+      "issued_per_tok": 0.18,
+      "hits_per_tok": 0.09,
+      "misses_per_tok": 0.12,
+      "precision": 0.528
+     },
+     "39": {
+      "issued_per_tok": 0.32,
+      "hits_per_tok": 0.19,
+      "misses_per_tok": 0.24,
+      "precision": 0.616
+     },
+     "40": {
+      "issued_per_tok": 0.41,
+      "hits_per_tok": 0.21,
+      "misses_per_tok": 0.27,
+      "precision": 0.504
+     },
+     "41": {
+      "issued_per_tok": 0.41,
+      "hits_per_tok": 0.25,
+      "misses_per_tok": 0.35,
+      "precision": 0.597
+     },
+     "42": {
+      "issued_per_tok": 0.3,
+      "hits_per_tok": 0.14,
+      "misses_per_tok": 0.22,
+      "precision": 0.483
+     },
+     "43": {
+      "issued_per_tok": 0.25,
+      "hits_per_tok": 0.12,
+      "misses_per_tok": 0.21,
+      "precision": 0.483
+     },
+     "44": {
+      "issued_per_tok": 0.21,
+      "hits_per_tok": 0.09,
+      "misses_per_tok": 0.2,
+      "precision": 0.442
+     },
+     "45": {
+      "issued_per_tok": 0.24,
+      "hits_per_tok": 0.12,
+      "misses_per_tok": 0.22,
+      "precision": 0.476
+     },
+     "46": {
+      "issued_per_tok": 0.08,
+      "hits_per_tok": 0.04,
+      "misses_per_tok": 0.11,
+      "precision": 0.49
+     },
+     "47": {
+      "issued_per_tok": 0.18,
+      "hits_per_tok": 0.09,
+      "misses_per_tok": 0.35,
+      "precision": 0.514
+     }
+    },
+    "per_layer": {
+     "0": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "1": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "2": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.03
+     },
+     "3": {
+      "enabled": true,
+      "m": 4,
+      "tau": 0.02
+     },
+     "4": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.01
+     },
+     "5": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "6": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "7": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "8": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "9": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.01
+     },
+     "10": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "11": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "12": {
+      "enabled": true,
+      "m": 6,
+      "tau": 0.0
+     },
+     "13": {
+      "enabled": true,
+      "m": 6,
+      "tau": 0.01
+     },
+     "14": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.01
+     },
+     "15": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "16": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "17": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "18": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "19": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "20": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "21": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "22": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "23": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "24": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.01
+     },
+     "25": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.005
+     },
+     "26": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "27": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "28": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "29": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "30": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "31": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "32": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "33": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "34": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "35": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "36": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "37": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "38": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "39": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "40": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "41": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "42": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.005
+     },
+     "43": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "44": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "45": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "46": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.01
+     },
+     "47": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.01
+     }
+    },
+    "target": ">=60% of max hideable",
+    "decoupled_estimate": {
+     "staged_mb_per_tok": 37.33,
+     "hidden_frac_of_max": 0.6006
+    }
+   },
+   "current_fixed_2k": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 14.9,
+       "issued_per_tok": 41.51,
+       "pf_hits_per_tok": 8.51,
+       "precision": 0.2049,
+       "hidden_frac_of_misses": 0.5711,
+       "exposed_misses_per_tok": 6.39,
+       "prefetch_mb_per_tok": 54.37,
+       "exposed_miss_mb_per_tok": 8.37,
+       "total_ssd_mb_per_tok": 62.74
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 17.18,
+        "issued_per_tok": 44.19,
+        "pf_hits_per_tok": 9.68,
+        "precision": 0.2192,
+        "hidden_frac_of_misses": 0.5638,
+        "exposed_misses_per_tok": 7.49,
+        "prefetch_mb_per_tok": 57.88,
+        "exposed_miss_mb_per_tok": 9.81,
+        "total_ssd_mb_per_tok": 67.7
+       },
+       "scratch": {
+        "misses_per_tok": 12.61,
+        "issued_per_tok": 38.83,
+        "pf_hits_per_tok": 7.33,
+        "precision": 0.1888,
+        "hidden_frac_of_misses": 0.581,
+        "exposed_misses_per_tok": 5.29,
+        "prefetch_mb_per_tok": 50.86,
+        "exposed_miss_mb_per_tok": 6.92,
+        "total_ssd_mb_per_tok": 57.79
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 32.79,
+       "issued_per_tok": 89.2,
+       "pf_hits_per_tok": 20.23,
+       "precision": 0.2267,
+       "hidden_frac_of_misses": 0.6168,
+       "exposed_misses_per_tok": 12.57,
+       "prefetch_mb_per_tok": 116.86,
+       "exposed_miss_mb_per_tok": 16.46,
+       "total_ssd_mb_per_tok": 133.32
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 32.76,
+        "issued_per_tok": 83.49,
+        "pf_hits_per_tok": 18.55,
+        "precision": 0.2222,
+        "hidden_frac_of_misses": 0.5661,
+        "exposed_misses_per_tok": 14.22,
+        "prefetch_mb_per_tok": 109.37,
+        "exposed_miss_mb_per_tok": 18.62,
+        "total_ssd_mb_per_tok": 127.99
+       },
+       "scratch": {
+        "misses_per_tok": 32.82,
+        "issued_per_tok": 94.92,
+        "pf_hits_per_tok": 21.9,
+        "precision": 0.2308,
+        "hidden_frac_of_misses": 0.6673,
+        "exposed_misses_per_tok": 10.92,
+        "prefetch_mb_per_tok": 124.34,
+        "exposed_miss_mb_per_tok": 14.3,
+        "total_ssd_mb_per_tok": 138.65
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 14.9,
+     "issued_per_tok": 41.51,
+     "pf_hits_per_tok": 8.51,
+     "precision": 0.2049,
+     "hidden_frac_of_misses": 0.5711,
+     "exposed_misses_per_tok": 6.39,
+     "prefetch_mb_per_tok": 54.37,
+     "exposed_miss_mb_per_tok": 8.37,
+     "total_ssd_mb_per_tok": 62.74
+    },
+    "per_layer_expected": {
+     "4": {
+      "issued_per_tok": 1.51,
+      "hits_per_tok": 0.05,
+      "misses_per_tok": 0.08,
+      "precision": 0.032
+     },
+     "5": {
+      "issued_per_tok": 2.07,
+      "hits_per_tok": 0.37,
+      "misses_per_tok": 0.46,
+      "precision": 0.176
+     },
+     "6": {
+      "issued_per_tok": 2.16,
+      "hits_per_tok": 0.71,
+      "misses_per_tok": 0.9,
+      "precision": 0.327
+     },
+     "7": {
+      "issued_per_tok": 1.67,
+      "hits_per_tok": 0.5,
+      "misses_per_tok": 0.67,
+      "precision": 0.301
+     },
+     "8": {
+      "issued_per_tok": 0.74,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.17,
+      "precision": 0.144
+     },
+     "9": {
+      "issued_per_tok": 0.87,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.12,
+      "precision": 0.076
+     },
+     "10": {
+      "issued_per_tok": 1.11,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.17,
+      "precision": 0.1
+     },
+     "11": {
+      "issued_per_tok": 1.09,
+      "hits_per_tok": 0.1,
+      "misses_per_tok": 0.18,
+      "precision": 0.095
+     },
+     "12": {
+      "issued_per_tok": 0.83,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.006
+     },
+     "13": {
+      "issued_per_tok": 0.98,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.01,
+      "precision": 0.008
+     },
+     "14": {
+      "issued_per_tok": 0.87,
+      "hits_per_tok": 0.14,
+      "misses_per_tok": 0.18,
+      "precision": 0.159
+     },
+     "15": {
+      "issued_per_tok": 1.3,
+      "hits_per_tok": 0.38,
+      "misses_per_tok": 0.46,
+      "precision": 0.292
+     },
+     "16": {
+      "issued_per_tok": 0.82,
+      "hits_per_tok": 0.17,
+      "misses_per_tok": 0.22,
+      "precision": 0.207
+     },
+     "17": {
+      "issued_per_tok": 1.44,
+      "hits_per_tok": 0.44,
+      "misses_per_tok": 0.54,
+      "precision": 0.306
+     },
+     "18": {
+      "issued_per_tok": 2.26,
+      "hits_per_tok": 0.82,
+      "misses_per_tok": 0.96,
+      "precision": 0.364
+     },
+     "19": {
+      "issued_per_tok": 1.81,
+      "hits_per_tok": 0.58,
+      "misses_per_tok": 0.69,
+      "precision": 0.319
+     },
+     "20": {
+      "issued_per_tok": 0.98,
+      "hits_per_tok": 0.22,
+      "misses_per_tok": 0.26,
+      "precision": 0.223
+     },
+     "21": {
+      "issued_per_tok": 0.9,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.1,
+      "precision": 0.083
+     },
+     "22": {
+      "issued_per_tok": 1.05,
+      "hits_per_tok": 0.09,
+      "misses_per_tok": 0.13,
+      "precision": 0.083
+     },
+     "23": {
+      "issued_per_tok": 0.95,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.15,
+      "precision": 0.117
+     },
+     "24": {
+      "issued_per_tok": 0.77,
+      "hits_per_tok": 0.03,
+      "misses_per_tok": 0.04,
+      "precision": 0.037
+     },
+     "25": {
+      "issued_per_tok": 0.73,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.01,
+      "precision": 0.009
+     },
+     "26": {
+      "issued_per_tok": 0.73,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.13,
+      "precision": 0.157
+     },
+     "27": {
+      "issued_per_tok": 1.22,
+      "hits_per_tok": 0.33,
+      "misses_per_tok": 0.37,
+      "precision": 0.267
+     },
+     "28": {
+      "issued_per_tok": 0.83,
+      "hits_per_tok": 0.16,
+      "misses_per_tok": 0.19,
+      "precision": 0.193
+     },
+     "29": {
+      "issued_per_tok": 1.43,
+      "hits_per_tok": 0.44,
+      "misses_per_tok": 0.5,
+      "precision": 0.309
+     },
+     "30": {
+      "issued_per_tok": 1.85,
+      "hits_per_tok": 0.61,
+      "misses_per_tok": 0.73,
+      "precision": 0.329
+     },
+     "31": {
+      "issued_per_tok": 1.42,
+      "hits_per_tok": 0.47,
+      "misses_per_tok": 0.52,
+      "precision": 0.329
+     },
+     "32": {
+      "issued_per_tok": 0.66,
+      "hits_per_tok": 0.12,
+      "misses_per_tok": 0.14,
+      "precision": 0.188
+     },
+     "33": {
+      "issued_per_tok": 0.47,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.004
+     },
+     "34": {
+      "issued_per_tok": 0.52,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.003
+     },
+     "35": {
+      "issued_per_tok": 0.42,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "36": {
+      "issued_per_tok": 0.41,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.004
+     },
+     "37": {
+      "issued_per_tok": 0.4,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.012
+     },
+     "38": {
+      "issued_per_tok": 0.44,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.12,
+      "precision": 0.248
+     },
+     "39": {
+      "issued_per_tok": 0.7,
+      "hits_per_tok": 0.22,
+      "misses_per_tok": 0.24,
+      "precision": 0.31
+     },
+     "40": {
+      "issued_per_tok": 0.9,
+      "hits_per_tok": 0.24,
+      "misses_per_tok": 0.27,
+      "precision": 0.269
+     },
+     "41": {
+      "issued_per_tok": 0.91,
+      "hits_per_tok": 0.29,
+      "misses_per_tok": 0.35,
+      "precision": 0.322
+     },
+     "42": {
+      "issued_per_tok": 0.69,
+      "hits_per_tok": 0.17,
+      "misses_per_tok": 0.22,
+      "precision": 0.243
+     },
+     "43": {
+      "issued_per_tok": 0.6,
+      "hits_per_tok": 0.15,
+      "misses_per_tok": 0.21,
+      "precision": 0.251
+     }
+    },
+    "per_layer": {
+     "0": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "1": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "2": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "3": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "4": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "5": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "6": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "7": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "8": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "9": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "10": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "11": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "12": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "13": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "14": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "15": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "16": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "17": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "18": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "19": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "20": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "21": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "22": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "23": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "24": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "25": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "26": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "27": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "28": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "29": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "30": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "31": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "32": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "33": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "34": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "35": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "36": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "37": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "38": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "39": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "40": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "41": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "42": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "43": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "44": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "45": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "46": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "47": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     }
+    }
+   },
+   "no_prefetch": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 14.9,
+       "issued_per_tok": 0.0,
+       "pf_hits_per_tok": 0.0,
+       "precision": null,
+       "hidden_frac_of_misses": 0.0,
+       "exposed_misses_per_tok": 14.9,
+       "prefetch_mb_per_tok": 0.0,
+       "exposed_miss_mb_per_tok": 19.51,
+       "total_ssd_mb_per_tok": 19.51
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 17.18,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 17.18,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 22.5,
+        "total_ssd_mb_per_tok": 22.5
+       },
+       "scratch": {
+        "misses_per_tok": 12.61,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 12.61,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 16.53,
+        "total_ssd_mb_per_tok": 16.53
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 32.79,
+       "issued_per_tok": 0.0,
+       "pf_hits_per_tok": 0.0,
+       "precision": null,
+       "hidden_frac_of_misses": 0.0,
+       "exposed_misses_per_tok": 32.79,
+       "prefetch_mb_per_tok": 0.0,
+       "exposed_miss_mb_per_tok": 42.96,
+       "total_ssd_mb_per_tok": 42.96
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 32.76,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 32.76,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 42.92,
+        "total_ssd_mb_per_tok": 42.92
+       },
+       "scratch": {
+        "misses_per_tok": 32.82,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 32.82,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 43.0,
+        "total_ssd_mb_per_tok": 43.0
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 14.9,
+     "issued_per_tok": 0.0,
+     "pf_hits_per_tok": 0.0,
+     "precision": null,
+     "hidden_frac_of_misses": 0.0,
+     "exposed_misses_per_tok": 14.9,
+     "prefetch_mb_per_tok": 0.0,
+     "exposed_miss_mb_per_tok": 19.51,
+     "total_ssd_mb_per_tok": 19.51
+    }
+   }
+  },
+  "S353_cache21.68GiB": {
+   "slots_per_layer": 353,
+   "cache_gib": 21.68,
+   "coverage": 0.6895,
+   "baseline_misses_per_tok": {
+    "steady": {
+     "edit-big": 10.37,
+     "scratch": 7.94
+    },
+    "cold_fill": {
+     "edit-big": 31.63,
+     "scratch": 32.01
+    }
+   },
+   "max_hideable": {
+    "envelope": "m<=40, tau=0, all targets >= 2",
+    "hidden": 15777,
+    "misses": 20593,
+    "frac_of_misses": 0.7661
+   },
+   "pareto": [
+    {
+     "staged_mb_per_tok": 0.0,
+     "hidden_frac_of_max": 0.0,
+     "hidden_per_tok": 0.0
+    },
+    {
+     "staged_mb_per_tok": 0.68,
+     "hidden_frac_of_max": 0.0352,
+     "hidden_per_tok": 0.52
+    },
+    {
+     "staged_mb_per_tok": 1.98,
+     "hidden_frac_of_max": 0.0963,
+     "hidden_per_tok": 1.41
+    },
+    {
+     "staged_mb_per_tok": 3.44,
+     "hidden_frac_of_max": 0.1559,
+     "hidden_per_tok": 2.29
+    },
+    {
+     "staged_mb_per_tok": 5.19,
+     "hidden_frac_of_max": 0.2161,
+     "hidden_per_tok": 3.17
+    },
+    {
+     "staged_mb_per_tok": 7.66,
+     "hidden_frac_of_max": 0.2827,
+     "hidden_per_tok": 4.14
+    },
+    {
+     "staged_mb_per_tok": 11.1,
+     "hidden_frac_of_max": 0.359,
+     "hidden_per_tok": 5.26
+    },
+    {
+     "staged_mb_per_tok": 14.37,
+     "hidden_frac_of_max": 0.4148,
+     "hidden_per_tok": 6.08
+    },
+    {
+     "staged_mb_per_tok": 19.86,
+     "hidden_frac_of_max": 0.484,
+     "hidden_per_tok": 7.1
+    },
+    {
+     "staged_mb_per_tok": 27.64,
+     "hidden_frac_of_max": 0.5575,
+     "hidden_per_tok": 8.17
+    },
+    {
+     "staged_mb_per_tok": 38.98,
+     "hidden_frac_of_max": 0.6338,
+     "hidden_per_tok": 9.29
+    },
+    {
+     "staged_mb_per_tok": 54.5,
+     "hidden_frac_of_max": 0.7084,
+     "hidden_per_tok": 10.39
+    },
+    {
+     "staged_mb_per_tok": 78.66,
+     "hidden_frac_of_max": 0.7847,
+     "hidden_per_tok": 11.51
+    },
+    {
+     "staged_mb_per_tok": 105.55,
+     "hidden_frac_of_max": 0.8407,
+     "hidden_per_tok": 12.33
+    },
+    {
+     "staged_mb_per_tok": 143.8,
+     "hidden_frac_of_max": 0.8928,
+     "hidden_per_tok": 13.09
+    },
+    {
+     "staged_mb_per_tok": 191.83,
+     "hidden_frac_of_max": 0.9346,
+     "hidden_per_tok": 13.7
+    },
+    {
+     "staged_mb_per_tok": 259.04,
+     "hidden_frac_of_max": 0.9729,
+     "hidden_per_tok": 14.27
+    },
+    {
+     "staged_mb_per_tok": 346.25,
+     "hidden_frac_of_max": 1.0,
+     "hidden_per_tok": 14.66
+    }
+   ],
+   "balanced": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 9.15,
+       "issued_per_tok": 29.1,
+       "pf_hits_per_tok": 5.47,
+       "precision": 0.1879,
+       "hidden_frac_of_misses": 0.5974,
+       "exposed_misses_per_tok": 3.69,
+       "prefetch_mb_per_tok": 38.12,
+       "exposed_miss_mb_per_tok": 4.83,
+       "total_ssd_mb_per_tok": 42.95
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 10.37,
+        "issued_per_tok": 30.15,
+        "pf_hits_per_tok": 6.04,
+        "precision": 0.2004,
+        "hidden_frac_of_misses": 0.5827,
+        "exposed_misses_per_tok": 4.33,
+        "prefetch_mb_per_tok": 39.49,
+        "exposed_miss_mb_per_tok": 5.67,
+        "total_ssd_mb_per_tok": 45.16
+       },
+       "scratch": {
+        "misses_per_tok": 7.94,
+        "issued_per_tok": 28.06,
+        "pf_hits_per_tok": 4.9,
+        "precision": 0.1745,
+        "hidden_frac_of_misses": 0.6165,
+        "exposed_misses_per_tok": 3.05,
+        "prefetch_mb_per_tok": 36.76,
+        "exposed_miss_mb_per_tok": 3.99,
+        "total_ssd_mb_per_tok": 40.75
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 31.82,
+       "issued_per_tok": 78.86,
+       "pf_hits_per_tok": 20.59,
+       "precision": 0.2611,
+       "hidden_frac_of_misses": 0.6471,
+       "exposed_misses_per_tok": 11.23,
+       "prefetch_mb_per_tok": 103.31,
+       "exposed_miss_mb_per_tok": 14.71,
+       "total_ssd_mb_per_tok": 118.02
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 31.63,
+        "issued_per_tok": 74.06,
+        "pf_hits_per_tok": 18.65,
+        "precision": 0.2518,
+        "hidden_frac_of_misses": 0.5896,
+        "exposed_misses_per_tok": 12.98,
+        "prefetch_mb_per_tok": 97.02,
+        "exposed_miss_mb_per_tok": 17.0,
+        "total_ssd_mb_per_tok": 114.02
+       },
+       "scratch": {
+        "misses_per_tok": 32.01,
+        "issued_per_tok": 83.66,
+        "pf_hits_per_tok": 22.53,
+        "precision": 0.2693,
+        "hidden_frac_of_misses": 0.7039,
+        "exposed_misses_per_tok": 9.48,
+        "prefetch_mb_per_tok": 109.6,
+        "exposed_miss_mb_per_tok": 12.41,
+        "total_ssd_mb_per_tok": 122.01
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 9.15,
+     "issued_per_tok": 29.1,
+     "pf_hits_per_tok": 5.47,
+     "precision": 0.1879,
+     "hidden_frac_of_misses": 0.5974,
+     "exposed_misses_per_tok": 3.69,
+     "prefetch_mb_per_tok": 38.12,
+     "exposed_miss_mb_per_tok": 4.83,
+     "total_ssd_mb_per_tok": 42.95
+    },
+    "per_layer_expected": {
+     "2": {
+      "issued_per_tok": 1.43,
+      "hits_per_tok": 0.26,
+      "misses_per_tok": 1.09,
+      "precision": 0.183
+     },
+     "3": {
+      "issued_per_tok": 0.06,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "4": {
+      "issued_per_tok": 0.44,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.004
+     },
+     "5": {
+      "issued_per_tok": 1.11,
+      "hits_per_tok": 0.23,
+      "misses_per_tok": 0.31,
+      "precision": 0.203
+     },
+     "6": {
+      "issued_per_tok": 2.03,
+      "hits_per_tok": 0.58,
+      "misses_per_tok": 0.71,
+      "precision": 0.284
+     },
+     "7": {
+      "issued_per_tok": 1.51,
+      "hits_per_tok": 0.43,
+      "misses_per_tok": 0.53,
+      "precision": 0.284
+     },
+     "8": {
+      "issued_per_tok": 0.55,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.11,
+      "precision": 0.134
+     },
+     "9": {
+      "issued_per_tok": 0.25,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "10": {
+      "issued_per_tok": 0.61,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.11,
+      "precision": 0.111
+     },
+     "11": {
+      "issued_per_tok": 0.57,
+      "hits_per_tok": 0.05,
+      "misses_per_tok": 0.09,
+      "precision": 0.09
+     },
+     "12": {
+      "issued_per_tok": 0.3,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.017
+     },
+     "13": {
+      "issued_per_tok": 0.39,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.01,
+      "precision": 0.021
+     },
+     "14": {
+      "issued_per_tok": 0.47,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.1,
+      "precision": 0.16
+     },
+     "15": {
+      "issued_per_tok": 0.87,
+      "hits_per_tok": 0.26,
+      "misses_per_tok": 0.31,
+      "precision": 0.295
+     },
+     "16": {
+      "issued_per_tok": 0.49,
+      "hits_per_tok": 0.04,
+      "misses_per_tok": 0.05,
+      "precision": 0.091
+     },
+     "17": {
+      "issued_per_tok": 1.01,
+      "hits_per_tok": 0.32,
+      "misses_per_tok": 0.4,
+      "precision": 0.311
+     },
+     "18": {
+      "issued_per_tok": 2.1,
+      "hits_per_tok": 0.68,
+      "misses_per_tok": 0.76,
+      "precision": 0.325
+     },
+     "19": {
+      "issued_per_tok": 1.71,
+      "hits_per_tok": 0.47,
+      "misses_per_tok": 0.53,
+      "precision": 0.275
+     },
+     "20": {
+      "issued_per_tok": 0.48,
+      "hits_per_tok": 0.1,
+      "misses_per_tok": 0.13,
+      "precision": 0.21
+     },
+     "21": {
+      "issued_per_tok": 0.49,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.007
+     },
+     "22": {
+      "issued_per_tok": 0.53,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "23": {
+      "issued_per_tok": 0.49,
+      "hits_per_tok": 0.06,
+      "misses_per_tok": 0.07,
+      "precision": 0.128
+     },
+     "24": {
+      "issued_per_tok": 0.68,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.002
+     },
+     "25": {
+      "issued_per_tok": 0.44,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.01,
+      "precision": 0.015
+     },
+     "26": {
+      "issued_per_tok": 0.32,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.005
+     },
+     "27": {
+      "issued_per_tok": 0.79,
+      "hits_per_tok": 0.2,
+      "misses_per_tok": 0.23,
+      "precision": 0.258
+     },
+     "28": {
+      "issued_per_tok": 0.35,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "29": {
+      "issued_per_tok": 0.95,
+      "hits_per_tok": 0.3,
+      "misses_per_tok": 0.34,
+      "precision": 0.312
+     },
+     "30": {
+      "issued_per_tok": 1.36,
+      "hits_per_tok": 0.44,
+      "misses_per_tok": 0.54,
+      "precision": 0.326
+     },
+     "31": {
+      "issued_per_tok": 0.95,
+      "hits_per_tok": 0.29,
+      "misses_per_tok": 0.32,
+      "precision": 0.311
+     },
+     "32": {
+      "issued_per_tok": 0.29,
+      "hits_per_tok": 0.04,
+      "misses_per_tok": 0.05,
+      "precision": 0.132
+     },
+     "33": {
+      "issued_per_tok": 0.3,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.006
+     },
+     "34": {
+      "issued_per_tok": 0.18,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.009
+     },
+     "35": {
+      "issued_per_tok": 0.26,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "36": {
+      "issued_per_tok": 0.25,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.007
+     },
+     "37": {
+      "issued_per_tok": 0.39,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.013
+     },
+     "38": {
+      "issued_per_tok": 0.23,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.022
+     },
+     "39": {
+      "issued_per_tok": 0.4,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.08,
+      "precision": 0.189
+     },
+     "40": {
+      "issued_per_tok": 0.53,
+      "hits_per_tok": 0.09,
+      "misses_per_tok": 0.1,
+      "precision": 0.174
+     },
+     "41": {
+      "issued_per_tok": 0.72,
+      "hits_per_tok": 0.2,
+      "misses_per_tok": 0.22,
+      "precision": 0.277
+     },
+     "42": {
+      "issued_per_tok": 0.22,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.008
+     },
+     "43": {
+      "issued_per_tok": 0.19,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "44": {
+      "issued_per_tok": 0.15,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "45": {
+      "issued_per_tok": 0.32,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.011
+     },
+     "46": {
+      "issued_per_tok": 0.27,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.006
+     },
+     "47": {
+      "issued_per_tok": 0.67,
+      "hits_per_tok": 0.08,
+      "misses_per_tok": 0.15,
+      "precision": 0.123
+     }
+    },
+    "per_layer": {
+     "0": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "1": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "2": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "3": {
+      "enabled": true,
+      "m": 6,
+      "tau": 0.01
+     },
+     "4": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "5": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "6": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.0
+     },
+     "7": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.0
+     },
+     "8": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "9": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "10": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "11": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "12": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "13": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "14": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "15": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "16": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "17": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "18": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.005
+     },
+     "19": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.0
+     },
+     "20": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "21": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "22": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "23": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "24": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "25": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "26": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "27": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "28": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "29": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "30": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "31": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "32": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "33": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "34": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "35": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "36": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "37": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "38": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "39": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "40": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "41": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.005
+     },
+     "42": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "43": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "44": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "45": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "46": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "47": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     }
+    },
+    "target": ">=80% of max hideable",
+    "decoupled_estimate": {
+     "staged_mb_per_tok": 84.89,
+     "hidden_frac_of_max": 0.8003
+    }
+   },
+   "frugal": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 9.15,
+       "issued_per_tok": 10.82,
+       "pf_hits_per_tok": 4.43,
+       "precision": 0.4096,
+       "hidden_frac_of_misses": 0.4839,
+       "exposed_misses_per_tok": 4.72,
+       "prefetch_mb_per_tok": 14.17,
+       "exposed_miss_mb_per_tok": 6.19,
+       "total_ssd_mb_per_tok": 20.36
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 10.37,
+        "issued_per_tok": 12.77,
+        "pf_hits_per_tok": 4.93,
+        "precision": 0.3864,
+        "hidden_frac_of_misses": 0.476,
+        "exposed_misses_per_tok": 5.43,
+        "prefetch_mb_per_tok": 16.73,
+        "exposed_miss_mb_per_tok": 7.12,
+        "total_ssd_mb_per_tok": 23.84
+       },
+       "scratch": {
+        "misses_per_tok": 7.94,
+        "issued_per_tok": 8.87,
+        "pf_hits_per_tok": 3.93,
+        "precision": 0.4429,
+        "hidden_frac_of_misses": 0.4944,
+        "exposed_misses_per_tok": 4.02,
+        "prefetch_mb_per_tok": 11.62,
+        "exposed_miss_mb_per_tok": 5.26,
+        "total_ssd_mb_per_tok": 16.88
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 31.82,
+       "issued_per_tok": 31.67,
+       "pf_hits_per_tok": 15.58,
+       "precision": 0.492,
+       "hidden_frac_of_misses": 0.4897,
+       "exposed_misses_per_tok": 16.24,
+       "prefetch_mb_per_tok": 41.49,
+       "exposed_miss_mb_per_tok": 21.27,
+       "total_ssd_mb_per_tok": 62.76
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 31.63,
+        "issued_per_tok": 31.8,
+        "pf_hits_per_tok": 14.14,
+        "precision": 0.4446,
+        "hidden_frac_of_misses": 0.447,
+        "exposed_misses_per_tok": 17.49,
+        "prefetch_mb_per_tok": 41.66,
+        "exposed_miss_mb_per_tok": 22.91,
+        "total_ssd_mb_per_tok": 64.57
+       },
+       "scratch": {
+        "misses_per_tok": 32.01,
+        "issued_per_tok": 31.54,
+        "pf_hits_per_tok": 17.03,
+        "precision": 0.5397,
+        "hidden_frac_of_misses": 0.5319,
+        "exposed_misses_per_tok": 14.98,
+        "prefetch_mb_per_tok": 41.32,
+        "exposed_miss_mb_per_tok": 19.63,
+        "total_ssd_mb_per_tok": 60.95
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 9.15,
+     "issued_per_tok": 10.82,
+     "pf_hits_per_tok": 4.43,
+     "precision": 0.4096,
+     "hidden_frac_of_misses": 0.4839,
+     "exposed_misses_per_tok": 4.72,
+     "prefetch_mb_per_tok": 14.17,
+     "exposed_miss_mb_per_tok": 6.19,
+     "total_ssd_mb_per_tok": 20.36
+    },
+    "per_layer_expected": {
+     "2": {
+      "issued_per_tok": 0.25,
+      "hits_per_tok": 0.13,
+      "misses_per_tok": 1.09,
+      "precision": 0.523
+     },
+     "3": {
+      "issued_per_tok": 0.0,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "4": {
+      "issued_per_tok": 0.06,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "5": {
+      "issued_per_tok": 0.41,
+      "hits_per_tok": 0.17,
+      "misses_per_tok": 0.31,
+      "precision": 0.419
+     },
+     "6": {
+      "issued_per_tok": 1.03,
+      "hits_per_tok": 0.52,
+      "misses_per_tok": 0.71,
+      "precision": 0.506
+     },
+     "7": {
+      "issued_per_tok": 0.55,
+      "hits_per_tok": 0.32,
+      "misses_per_tok": 0.53,
+      "precision": 0.575
+     },
+     "8": {
+      "issued_per_tok": 0.13,
+      "hits_per_tok": 0.04,
+      "misses_per_tok": 0.11,
+      "precision": 0.351
+     },
+     "9": {
+      "issued_per_tok": 0.11,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "10": {
+      "issued_per_tok": 0.17,
+      "hits_per_tok": 0.05,
+      "misses_per_tok": 0.11,
+      "precision": 0.272
+     },
+     "11": {
+      "issued_per_tok": 0.13,
+      "hits_per_tok": 0.03,
+      "misses_per_tok": 0.09,
+      "precision": 0.247
+     },
+     "12": {
+      "issued_per_tok": 0.12,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.028
+     },
+     "13": {
+      "issued_per_tok": 0.11,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.01,
+      "precision": 0.029
+     },
+     "14": {
+      "issued_per_tok": 0.22,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.1,
+      "precision": 0.299
+     },
+     "15": {
+      "issued_per_tok": 0.55,
+      "hits_per_tok": 0.24,
+      "misses_per_tok": 0.31,
+      "precision": 0.439
+     },
+     "16": {
+      "issued_per_tok": 0.13,
+      "hits_per_tok": 0.04,
+      "misses_per_tok": 0.05,
+      "precision": 0.289
+     },
+     "17": {
+      "issued_per_tok": 0.39,
+      "hits_per_tok": 0.24,
+      "misses_per_tok": 0.4,
+      "precision": 0.614
+     },
+     "18": {
+      "issued_per_tok": 0.89,
+      "hits_per_tok": 0.57,
+      "misses_per_tok": 0.76,
+      "precision": 0.641
+     },
+     "19": {
+      "issued_per_tok": 0.68,
+      "hits_per_tok": 0.4,
+      "misses_per_tok": 0.53,
+      "precision": 0.578
+     },
+     "20": {
+      "issued_per_tok": 0.22,
+      "hits_per_tok": 0.09,
+      "misses_per_tok": 0.13,
+      "precision": 0.406
+     },
+     "21": {
+      "issued_per_tok": 0.16,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.01
+     },
+     "22": {
+      "issued_per_tok": 0.19,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "23": {
+      "issued_per_tok": 0.2,
+      "hits_per_tok": 0.05,
+      "misses_per_tok": 0.07,
+      "precision": 0.28
+     },
+     "24": {
+      "issued_per_tok": 0.05,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "25": {
+      "issued_per_tok": 0.11,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.01,
+      "precision": 0.015
+     },
+     "26": {
+      "issued_per_tok": 0.12,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.014
+     },
+     "27": {
+      "issued_per_tok": 0.27,
+      "hits_per_tok": 0.16,
+      "misses_per_tok": 0.23,
+      "precision": 0.591
+     },
+     "28": {
+      "issued_per_tok": 0.14,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "29": {
+      "issued_per_tok": 0.51,
+      "hits_per_tok": 0.25,
+      "misses_per_tok": 0.34,
+      "precision": 0.492
+     },
+     "30": {
+      "issued_per_tok": 0.68,
+      "hits_per_tok": 0.41,
+      "misses_per_tok": 0.54,
+      "precision": 0.601
+     },
+     "31": {
+      "issued_per_tok": 0.44,
+      "hits_per_tok": 0.25,
+      "misses_per_tok": 0.32,
+      "precision": 0.564
+     },
+     "32": {
+      "issued_per_tok": 0.17,
+      "hits_per_tok": 0.03,
+      "misses_per_tok": 0.05,
+      "precision": 0.196
+     },
+     "33": {
+      "issued_per_tok": 0.09,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.019
+     },
+     "34": {
+      "issued_per_tok": 0.1,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.016
+     },
+     "35": {
+      "issued_per_tok": 0.11,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "36": {
+      "issued_per_tok": 0.09,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.019
+     },
+     "37": {
+      "issued_per_tok": 0.1,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.048
+     },
+     "38": {
+      "issued_per_tok": 0.07,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.048
+     },
+     "39": {
+      "issued_per_tok": 0.15,
+      "hits_per_tok": 0.06,
+      "misses_per_tok": 0.08,
+      "precision": 0.432
+     },
+     "40": {
+      "issued_per_tok": 0.23,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.1,
+      "precision": 0.321
+     },
+     "41": {
+      "issued_per_tok": 0.25,
+      "hits_per_tok": 0.16,
+      "misses_per_tok": 0.22,
+      "precision": 0.625
+     },
+     "42": {
+      "issued_per_tok": 0.05,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.033
+     },
+     "43": {
+      "issued_per_tok": 0.06,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "44": {
+      "issued_per_tok": 0.09,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "45": {
+      "issued_per_tok": 0.11,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.031
+     },
+     "46": {
+      "issued_per_tok": 0.03,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "47": {
+      "issued_per_tok": 0.1,
+      "hits_per_tok": 0.04,
+      "misses_per_tok": 0.15,
+      "precision": 0.458
+     }
+    },
+    "per_layer": {
+     "0": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "1": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "2": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.03
+     },
+     "3": {
+      "enabled": true,
+      "m": 4,
+      "tau": 0.02
+     },
+     "4": {
+      "enabled": true,
+      "m": 4,
+      "tau": 0.01
+     },
+     "5": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "6": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "7": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "8": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "9": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.005
+     },
+     "10": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "11": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "12": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "13": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.01
+     },
+     "14": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "15": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "16": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "17": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "18": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "19": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "20": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "21": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "22": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "23": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "24": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.01
+     },
+     "25": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.005
+     },
+     "26": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "27": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "28": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "29": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "30": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "31": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "32": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "33": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "34": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "35": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "36": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "37": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "38": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "39": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "40": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "41": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "42": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "43": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "44": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "45": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "46": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.01
+     },
+     "47": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.01
+     }
+    },
+    "target": ">=60% of max hideable",
+    "decoupled_estimate": {
+     "staged_mb_per_tok": 33.57,
+     "hidden_frac_of_max": 0.6005
+    }
+   },
+   "current_fixed_2k": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 9.15,
+       "issued_per_tok": 30.87,
+       "pf_hits_per_tok": 5.02,
+       "precision": 0.1627,
+       "hidden_frac_of_misses": 0.5487,
+       "exposed_misses_per_tok": 4.13,
+       "prefetch_mb_per_tok": 40.44,
+       "exposed_miss_mb_per_tok": 5.41,
+       "total_ssd_mb_per_tok": 45.86
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 10.37,
+        "issued_per_tok": 31.51,
+        "pf_hits_per_tok": 5.68,
+        "precision": 0.1803,
+        "hidden_frac_of_misses": 0.5481,
+        "exposed_misses_per_tok": 4.68,
+        "prefetch_mb_per_tok": 41.28,
+        "exposed_miss_mb_per_tok": 6.14,
+        "total_ssd_mb_per_tok": 47.42
+       },
+       "scratch": {
+        "misses_per_tok": 7.94,
+        "issued_per_tok": 30.24,
+        "pf_hits_per_tok": 4.37,
+        "precision": 0.1444,
+        "hidden_frac_of_misses": 0.5496,
+        "exposed_misses_per_tok": 3.58,
+        "prefetch_mb_per_tok": 39.61,
+        "exposed_miss_mb_per_tok": 4.69,
+        "total_ssd_mb_per_tok": 44.3
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 31.82,
+       "issued_per_tok": 87.44,
+       "pf_hits_per_tok": 19.77,
+       "precision": 0.2261,
+       "hidden_frac_of_misses": 0.6213,
+       "exposed_misses_per_tok": 12.05,
+       "prefetch_mb_per_tok": 114.55,
+       "exposed_miss_mb_per_tok": 15.78,
+       "total_ssd_mb_per_tok": 130.33
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 31.63,
+        "issued_per_tok": 81.36,
+        "pf_hits_per_tok": 18.07,
+        "precision": 0.2221,
+        "hidden_frac_of_misses": 0.5712,
+        "exposed_misses_per_tok": 13.56,
+        "prefetch_mb_per_tok": 106.58,
+        "exposed_miss_mb_per_tok": 17.77,
+        "total_ssd_mb_per_tok": 124.34
+       },
+       "scratch": {
+        "misses_per_tok": 32.01,
+        "issued_per_tok": 93.52,
+        "pf_hits_per_tok": 21.47,
+        "precision": 0.2296,
+        "hidden_frac_of_misses": 0.6708,
+        "exposed_misses_per_tok": 10.54,
+        "prefetch_mb_per_tok": 122.52,
+        "exposed_miss_mb_per_tok": 13.8,
+        "total_ssd_mb_per_tok": 136.32
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 9.15,
+     "issued_per_tok": 30.87,
+     "pf_hits_per_tok": 5.02,
+     "precision": 0.1627,
+     "hidden_frac_of_misses": 0.5487,
+     "exposed_misses_per_tok": 4.13,
+     "prefetch_mb_per_tok": 40.44,
+     "exposed_miss_mb_per_tok": 5.41,
+     "total_ssd_mb_per_tok": 45.86
+    },
+    "per_layer_expected": {
+     "4": {
+      "issued_per_tok": 1.31,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.001
+     },
+     "5": {
+      "issued_per_tok": 1.53,
+      "hits_per_tok": 0.24,
+      "misses_per_tok": 0.31,
+      "precision": 0.155
+     },
+     "6": {
+      "issued_per_tok": 1.66,
+      "hits_per_tok": 0.54,
+      "misses_per_tok": 0.71,
+      "precision": 0.328
+     },
+     "7": {
+      "issued_per_tok": 1.23,
+      "hits_per_tok": 0.39,
+      "misses_per_tok": 0.53,
+      "precision": 0.318
+     },
+     "8": {
+      "issued_per_tok": 0.55,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.11,
+      "precision": 0.132
+     },
+     "9": {
+      "issued_per_tok": 0.63,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "10": {
+      "issued_per_tok": 0.9,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.11,
+      "precision": 0.083
+     },
+     "11": {
+      "issued_per_tok": 0.83,
+      "hits_per_tok": 0.06,
+      "misses_per_tok": 0.09,
+      "precision": 0.07
+     },
+     "12": {
+      "issued_per_tok": 0.8,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.006
+     },
+     "13": {
+      "issued_per_tok": 0.92,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.01,
+      "precision": 0.009
+     },
+     "14": {
+      "issued_per_tok": 0.69,
+      "hits_per_tok": 0.08,
+      "misses_per_tok": 0.1,
+      "precision": 0.114
+     },
+     "15": {
+      "issued_per_tok": 0.88,
+      "hits_per_tok": 0.25,
+      "misses_per_tok": 0.31,
+      "precision": 0.289
+     },
+     "16": {
+      "issued_per_tok": 0.5,
+      "hits_per_tok": 0.04,
+      "misses_per_tok": 0.05,
+      "precision": 0.087
+     },
+     "17": {
+      "issued_per_tok": 1.03,
+      "hits_per_tok": 0.32,
+      "misses_per_tok": 0.4,
+      "precision": 0.306
+     },
+     "18": {
+      "issued_per_tok": 1.76,
+      "hits_per_tok": 0.65,
+      "misses_per_tok": 0.76,
+      "precision": 0.372
+     },
+     "19": {
+      "issued_per_tok": 1.41,
+      "hits_per_tok": 0.44,
+      "misses_per_tok": 0.53,
+      "precision": 0.314
+     },
+     "20": {
+      "issued_per_tok": 0.68,
+      "hits_per_tok": 0.11,
+      "misses_per_tok": 0.13,
+      "precision": 0.158
+     },
+     "21": {
+      "issued_per_tok": 0.7,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.005
+     },
+     "22": {
+      "issued_per_tok": 0.78,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "23": {
+      "issued_per_tok": 0.69,
+      "hits_per_tok": 0.06,
+      "misses_per_tok": 0.07,
+      "precision": 0.092
+     },
+     "24": {
+      "issued_per_tok": 0.7,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.002
+     },
+     "25": {
+      "issued_per_tok": 0.7,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.01,
+      "precision": 0.009
+     },
+     "26": {
+      "issued_per_tok": 0.46,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.007
+     },
+     "27": {
+      "issued_per_tok": 0.79,
+      "hits_per_tok": 0.2,
+      "misses_per_tok": 0.23,
+      "precision": 0.257
+     },
+     "28": {
+      "issued_per_tok": 0.49,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "29": {
+      "issued_per_tok": 0.96,
+      "hits_per_tok": 0.3,
+      "misses_per_tok": 0.34,
+      "precision": 0.31
+     },
+     "30": {
+      "issued_per_tok": 1.37,
+      "hits_per_tok": 0.45,
+      "misses_per_tok": 0.54,
+      "precision": 0.324
+     },
+     "31": {
+      "issued_per_tok": 0.95,
+      "hits_per_tok": 0.29,
+      "misses_per_tok": 0.32,
+      "precision": 0.309
+     },
+     "32": {
+      "issued_per_tok": 0.42,
+      "hits_per_tok": 0.04,
+      "misses_per_tok": 0.05,
+      "precision": 0.102
+     },
+     "33": {
+      "issued_per_tok": 0.46,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.004
+     },
+     "34": {
+      "issued_per_tok": 0.51,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.003
+     },
+     "35": {
+      "issued_per_tok": 0.4,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "36": {
+      "issued_per_tok": 0.4,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.004
+     },
+     "37": {
+      "issued_per_tok": 0.39,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.013
+     },
+     "38": {
+      "issued_per_tok": 0.23,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.021
+     },
+     "39": {
+      "issued_per_tok": 0.4,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.08,
+      "precision": 0.185
+     },
+     "40": {
+      "issued_per_tok": 0.55,
+      "hits_per_tok": 0.09,
+      "misses_per_tok": 0.1,
+      "precision": 0.167
+     },
+     "41": {
+      "issued_per_tok": 0.58,
+      "hits_per_tok": 0.19,
+      "misses_per_tok": 0.22,
+      "precision": 0.331
+     },
+     "42": {
+      "issued_per_tok": 0.33,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.005
+     },
+     "43": {
+      "issued_per_tok": 0.32,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     }
+    },
+    "per_layer": {
+     "0": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "1": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "2": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "3": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "4": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "5": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "6": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "7": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "8": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "9": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "10": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "11": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "12": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "13": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "14": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "15": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "16": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "17": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "18": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "19": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "20": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "21": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "22": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "23": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "24": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "25": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "26": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "27": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "28": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "29": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "30": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "31": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "32": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "33": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "34": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "35": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "36": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "37": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "38": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "39": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "40": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "41": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "42": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "43": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "44": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "45": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "46": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "47": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     }
+    }
+   },
+   "no_prefetch": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 9.15,
+       "issued_per_tok": 0.0,
+       "pf_hits_per_tok": 0.0,
+       "precision": null,
+       "hidden_frac_of_misses": 0.0,
+       "exposed_misses_per_tok": 9.15,
+       "prefetch_mb_per_tok": 0.0,
+       "exposed_miss_mb_per_tok": 11.99,
+       "total_ssd_mb_per_tok": 11.99
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 10.37,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 10.37,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 13.58,
+        "total_ssd_mb_per_tok": 13.58
+       },
+       "scratch": {
+        "misses_per_tok": 7.94,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 7.94,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 10.41,
+        "total_ssd_mb_per_tok": 10.41
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 31.82,
+       "issued_per_tok": 0.0,
+       "pf_hits_per_tok": 0.0,
+       "precision": null,
+       "hidden_frac_of_misses": 0.0,
+       "exposed_misses_per_tok": 31.82,
+       "prefetch_mb_per_tok": 0.0,
+       "exposed_miss_mb_per_tok": 41.68,
+       "total_ssd_mb_per_tok": 41.68
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 31.63,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 31.63,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 41.43,
+        "total_ssd_mb_per_tok": 41.43
+       },
+       "scratch": {
+        "misses_per_tok": 32.01,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 32.01,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 41.93,
+        "total_ssd_mb_per_tok": 41.93
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 9.15,
+     "issued_per_tok": 0.0,
+     "pf_hits_per_tok": 0.0,
+     "precision": null,
+     "hidden_frac_of_misses": 0.0,
+     "exposed_misses_per_tok": 9.15,
+     "prefetch_mb_per_tok": 0.0,
+     "exposed_miss_mb_per_tok": 11.99,
+     "total_ssd_mb_per_tok": 11.99
+    }
+   }
+  },
+  "S390_cache24GiB": {
+   "slots_per_layer": 390,
+   "cache_gib": 24.0,
+   "coverage": 0.7617,
+   "baseline_misses_per_tok": {
+    "steady": {
+     "edit-big": 5.41,
+     "scratch": 3.98
+    },
+    "cold_fill": {
+     "edit-big": 30.72,
+     "scratch": 31.46
+    }
+   },
+   "max_hideable": {
+    "envelope": "m<=40, tau=0, all targets >= 2",
+    "hidden": 13594,
+    "misses": 17563,
+    "frac_of_misses": 0.774
+   },
+   "pareto": [
+    {
+     "staged_mb_per_tok": 0.0,
+     "hidden_frac_of_max": 0.0,
+     "hidden_per_tok": 0.0
+    },
+    {
+     "staged_mb_per_tok": 0.56,
+     "hidden_frac_of_max": 0.0335,
+     "hidden_per_tok": 0.42
+    },
+    {
+     "staged_mb_per_tok": 1.64,
+     "hidden_frac_of_max": 0.092,
+     "hidden_per_tok": 1.16
+    },
+    {
+     "staged_mb_per_tok": 3.16,
+     "hidden_frac_of_max": 0.1607,
+     "hidden_per_tok": 2.03
+    },
+    {
+     "staged_mb_per_tok": 4.42,
+     "hidden_frac_of_max": 0.208,
+     "hidden_per_tok": 2.63
+    },
+    {
+     "staged_mb_per_tok": 6.98,
+     "hidden_frac_of_max": 0.2841,
+     "hidden_per_tok": 3.59
+    },
+    {
+     "staged_mb_per_tok": 9.74,
+     "hidden_frac_of_max": 0.3502,
+     "hidden_per_tok": 4.42
+    },
+    {
+     "staged_mb_per_tok": 12.69,
+     "hidden_frac_of_max": 0.4053,
+     "hidden_per_tok": 5.12
+    },
+    {
+     "staged_mb_per_tok": 17.93,
+     "hidden_frac_of_max": 0.478,
+     "hidden_per_tok": 6.04
+    },
+    {
+     "staged_mb_per_tok": 25.39,
+     "hidden_frac_of_max": 0.5552,
+     "hidden_per_tok": 7.01
+    },
+    {
+     "staged_mb_per_tok": 36.47,
+     "hidden_frac_of_max": 0.6344,
+     "hidden_per_tok": 8.01
+    },
+    {
+     "staged_mb_per_tok": 51.4,
+     "hidden_frac_of_max": 0.7098,
+     "hidden_per_tok": 8.97
+    },
+    {
+     "staged_mb_per_tok": 72.13,
+     "hidden_frac_of_max": 0.7801,
+     "hidden_per_tok": 9.86
+    },
+    {
+     "staged_mb_per_tok": 98.4,
+     "hidden_frac_of_max": 0.84,
+     "hidden_per_tok": 10.61
+    },
+    {
+     "staged_mb_per_tok": 133.94,
+     "hidden_frac_of_max": 0.8917,
+     "hidden_per_tok": 11.27
+    },
+    {
+     "staged_mb_per_tok": 178.75,
+     "hidden_frac_of_max": 0.933,
+     "hidden_per_tok": 11.79
+    },
+    {
+     "staged_mb_per_tok": 239.73,
+     "hidden_frac_of_max": 0.9708,
+     "hidden_per_tok": 12.26
+    },
+    {
+     "staged_mb_per_tok": 324.63,
+     "hidden_frac_of_max": 1.0,
+     "hidden_per_tok": 12.63
+    }
+   ],
+   "balanced": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 4.69,
+       "issued_per_tok": 22.28,
+       "pf_hits_per_tok": 2.55,
+       "precision": 0.1144,
+       "hidden_frac_of_misses": 0.5428,
+       "exposed_misses_per_tok": 2.15,
+       "prefetch_mb_per_tok": 29.19,
+       "exposed_miss_mb_per_tok": 2.81,
+       "total_ssd_mb_per_tok": 32.0
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 5.41,
+        "issued_per_tok": 22.35,
+        "pf_hits_per_tok": 2.93,
+        "precision": 0.1311,
+        "hidden_frac_of_misses": 0.5414,
+        "exposed_misses_per_tok": 2.48,
+        "prefetch_mb_per_tok": 29.28,
+        "exposed_miss_mb_per_tok": 3.25,
+        "total_ssd_mb_per_tok": 32.53
+       },
+       "scratch": {
+        "misses_per_tok": 3.98,
+        "issued_per_tok": 22.22,
+        "pf_hits_per_tok": 2.17,
+        "precision": 0.0975,
+        "hidden_frac_of_misses": 0.5447,
+        "exposed_misses_per_tok": 1.81,
+        "prefetch_mb_per_tok": 29.1,
+        "exposed_miss_mb_per_tok": 2.37,
+        "total_ssd_mb_per_tok": 31.47
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 31.09,
+       "issued_per_tok": 81.19,
+       "pf_hits_per_tok": 20.57,
+       "precision": 0.2534,
+       "hidden_frac_of_misses": 0.6617,
+       "exposed_misses_per_tok": 10.52,
+       "prefetch_mb_per_tok": 106.35,
+       "exposed_miss_mb_per_tok": 13.78,
+       "total_ssd_mb_per_tok": 120.13
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 30.72,
+        "issued_per_tok": 74.54,
+        "pf_hits_per_tok": 18.53,
+        "precision": 0.2486,
+        "hidden_frac_of_misses": 0.6032,
+        "exposed_misses_per_tok": 12.19,
+        "prefetch_mb_per_tok": 97.65,
+        "exposed_miss_mb_per_tok": 15.97,
+        "total_ssd_mb_per_tok": 113.62
+       },
+       "scratch": {
+        "misses_per_tok": 31.46,
+        "issued_per_tok": 87.83,
+        "pf_hits_per_tok": 22.62,
+        "precision": 0.2575,
+        "hidden_frac_of_misses": 0.7189,
+        "exposed_misses_per_tok": 8.84,
+        "prefetch_mb_per_tok": 115.06,
+        "exposed_miss_mb_per_tok": 11.59,
+        "total_ssd_mb_per_tok": 126.64
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 4.69,
+     "issued_per_tok": 22.28,
+     "pf_hits_per_tok": 2.55,
+     "precision": 0.1144,
+     "hidden_frac_of_misses": 0.5428,
+     "exposed_misses_per_tok": 2.15,
+     "prefetch_mb_per_tok": 29.19,
+     "exposed_miss_mb_per_tok": 2.81,
+     "total_ssd_mb_per_tok": 32.0
+    },
+    "per_layer_expected": {
+     "2": {
+      "issued_per_tok": 1.38,
+      "hits_per_tok": 0.25,
+      "misses_per_tok": 0.82,
+      "precision": 0.181
+     },
+     "3": {
+      "issued_per_tok": 0.06,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "4": {
+      "issued_per_tok": 0.42,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.004
+     },
+     "5": {
+      "issued_per_tok": 0.75,
+      "hits_per_tok": 0.1,
+      "misses_per_tok": 0.13,
+      "precision": 0.131
+     },
+     "6": {
+      "issued_per_tok": 1.34,
+      "hits_per_tok": 0.4,
+      "misses_per_tok": 0.49,
+      "precision": 0.302
+     },
+     "7": {
+      "issued_per_tok": 0.89,
+      "hits_per_tok": 0.25,
+      "misses_per_tok": 0.32,
+      "precision": 0.278
+     },
+     "8": {
+      "issued_per_tok": 0.24,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "9": {
+      "issued_per_tok": 0.24,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "10": {
+      "issued_per_tok": 0.45,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.007
+     },
+     "11": {
+      "issued_per_tok": 0.47,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.01,
+      "precision": 0.014
+     },
+     "12": {
+      "issued_per_tok": 0.29,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.017
+     },
+     "13": {
+      "issued_per_tok": 0.38,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.01,
+      "precision": 0.022
+     },
+     "14": {
+      "issued_per_tok": 0.32,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.01
+     },
+     "15": {
+      "issued_per_tok": 0.48,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.09,
+      "precision": 0.155
+     },
+     "16": {
+      "issued_per_tok": 0.4,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.004
+     },
+     "17": {
+      "issued_per_tok": 0.5,
+      "hits_per_tok": 0.1,
+      "misses_per_tok": 0.13,
+      "precision": 0.203
+     },
+     "18": {
+      "issued_per_tok": 1.9,
+      "hits_per_tok": 0.54,
+      "misses_per_tok": 0.57,
+      "precision": 0.284
+     },
+     "19": {
+      "issued_per_tok": 1.07,
+      "hits_per_tok": 0.24,
+      "misses_per_tok": 0.27,
+      "precision": 0.227
+     },
+     "20": {
+      "issued_per_tok": 0.31,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.005
+     },
+     "21": {
+      "issued_per_tok": 0.47,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.007
+     },
+     "22": {
+      "issued_per_tok": 0.51,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "23": {
+      "issued_per_tok": 0.38,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.004
+     },
+     "24": {
+      "issued_per_tok": 0.65,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.003
+     },
+     "25": {
+      "issued_per_tok": 0.42,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.01,
+      "precision": 0.016
+     },
+     "26": {
+      "issued_per_tok": 0.3,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.005
+     },
+     "27": {
+      "issued_per_tok": 0.38,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.004
+     },
+     "28": {
+      "issued_per_tok": 0.34,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "29": {
+      "issued_per_tok": 0.48,
+      "hits_per_tok": 0.08,
+      "misses_per_tok": 0.09,
+      "precision": 0.166
+     },
+     "30": {
+      "issued_per_tok": 0.82,
+      "hits_per_tok": 0.25,
+      "misses_per_tok": 0.3,
+      "precision": 0.301
+     },
+     "31": {
+      "issued_per_tok": 0.6,
+      "hits_per_tok": 0.14,
+      "misses_per_tok": 0.15,
+      "precision": 0.231
+     },
+     "32": {
+      "issued_per_tok": 0.25,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.014
+     },
+     "33": {
+      "issued_per_tok": 0.3,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.006
+     },
+     "34": {
+      "issued_per_tok": 0.49,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.003
+     },
+     "35": {
+      "issued_per_tok": 0.38,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "36": {
+      "issued_per_tok": 0.25,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.007
+     },
+     "37": {
+      "issued_per_tok": 0.38,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.013
+     },
+     "38": {
+      "issued_per_tok": 0.23,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.022
+     },
+     "39": {
+      "issued_per_tok": 0.25,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.013
+     },
+     "40": {
+      "issued_per_tok": 0.36,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.005
+     },
+     "41": {
+      "issued_per_tok": 0.35,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "42": {
+      "issued_per_tok": 0.21,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.008
+     },
+     "43": {
+      "issued_per_tok": 0.31,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "44": {
+      "issued_per_tok": 0.26,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "45": {
+      "issued_per_tok": 0.3,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.011
+     },
+     "46": {
+      "issued_per_tok": 0.26,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.006
+     },
+     "47": {
+      "issued_per_tok": 0.46,
+      "hits_per_tok": 0.05,
+      "misses_per_tok": 0.08,
+      "precision": 0.105
+     }
+    },
+    "per_layer": {
+     "0": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "1": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "2": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "3": {
+      "enabled": true,
+      "m": 6,
+      "tau": 0.01
+     },
+     "4": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "5": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "6": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.0
+     },
+     "7": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.0
+     },
+     "8": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "9": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "10": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "11": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "12": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "13": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "14": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "15": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "16": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "17": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "18": {
+      "enabled": true,
+      "m": 32,
+      "tau": 0.005
+     },
+     "19": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.0
+     },
+     "20": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "21": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "22": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "23": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "24": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "25": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "26": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "27": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "28": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "29": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "30": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "31": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "32": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "33": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "34": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "35": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "36": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "37": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "38": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "39": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "40": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.005
+     },
+     "41": {
+      "enabled": true,
+      "m": 24,
+      "tau": 0.005
+     },
+     "42": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "43": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "44": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "45": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "46": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "47": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     }
+    },
+    "target": ">=80% of max hideable",
+    "decoupled_estimate": {
+     "staged_mb_per_tok": 80.5,
+     "hidden_frac_of_max": 0.8018
+    }
+   },
+   "frugal": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 4.69,
+       "issued_per_tok": 7.48,
+       "pf_hits_per_tok": 2.02,
+       "precision": 0.2701,
+       "hidden_frac_of_misses": 0.4303,
+       "exposed_misses_per_tok": 2.67,
+       "prefetch_mb_per_tok": 9.8,
+       "exposed_miss_mb_per_tok": 3.5,
+       "total_ssd_mb_per_tok": 13.3
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 5.41,
+        "issued_per_tok": 8.85,
+        "pf_hits_per_tok": 2.3,
+        "precision": 0.2594,
+        "hidden_frac_of_misses": 0.4242,
+        "exposed_misses_per_tok": 3.12,
+        "prefetch_mb_per_tok": 11.59,
+        "exposed_miss_mb_per_tok": 4.08,
+        "total_ssd_mb_per_tok": 15.68
+       },
+       "scratch": {
+        "misses_per_tok": 3.98,
+        "issued_per_tok": 6.11,
+        "pf_hits_per_tok": 1.74,
+        "precision": 0.2856,
+        "hidden_frac_of_misses": 0.4386,
+        "exposed_misses_per_tok": 2.23,
+        "prefetch_mb_per_tok": 8.0,
+        "exposed_miss_mb_per_tok": 2.92,
+        "total_ssd_mb_per_tok": 10.92
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 31.09,
+       "issued_per_tok": 32.62,
+       "pf_hits_per_tok": 15.66,
+       "precision": 0.4801,
+       "hidden_frac_of_misses": 0.5036,
+       "exposed_misses_per_tok": 15.43,
+       "prefetch_mb_per_tok": 42.73,
+       "exposed_miss_mb_per_tok": 20.22,
+       "total_ssd_mb_per_tok": 62.94
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 30.72,
+        "issued_per_tok": 32.57,
+        "pf_hits_per_tok": 14.14,
+        "precision": 0.4341,
+        "hidden_frac_of_misses": 0.4602,
+        "exposed_misses_per_tok": 16.58,
+        "prefetch_mb_per_tok": 42.66,
+        "exposed_miss_mb_per_tok": 21.72,
+        "total_ssd_mb_per_tok": 64.38
+       },
+       "scratch": {
+        "misses_per_tok": 31.46,
+        "issued_per_tok": 32.67,
+        "pf_hits_per_tok": 17.18,
+        "precision": 0.526,
+        "hidden_frac_of_misses": 0.5461,
+        "exposed_misses_per_tok": 14.28,
+        "prefetch_mb_per_tok": 42.79,
+        "exposed_miss_mb_per_tok": 18.71,
+        "total_ssd_mb_per_tok": 61.5
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 4.69,
+     "issued_per_tok": 7.48,
+     "pf_hits_per_tok": 2.02,
+     "precision": 0.2701,
+     "hidden_frac_of_misses": 0.4303,
+     "exposed_misses_per_tok": 2.67,
+     "prefetch_mb_per_tok": 9.8,
+     "exposed_miss_mb_per_tok": 3.5,
+     "total_ssd_mb_per_tok": 13.3
+    },
+    "per_layer_expected": {
+     "2": {
+      "issued_per_tok": 0.19,
+      "hits_per_tok": 0.1,
+      "misses_per_tok": 0.82,
+      "precision": 0.531
+     },
+     "3": {
+      "issued_per_tok": 0.0,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "4": {
+      "issued_per_tok": 0.09,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "5": {
+      "issued_per_tok": 0.25,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.13,
+      "precision": 0.282
+     },
+     "6": {
+      "issued_per_tok": 0.7,
+      "hits_per_tok": 0.37,
+      "misses_per_tok": 0.49,
+      "precision": 0.525
+     },
+     "7": {
+      "issued_per_tok": 0.32,
+      "hits_per_tok": 0.18,
+      "misses_per_tok": 0.32,
+      "precision": 0.568
+     },
+     "8": {
+      "issued_per_tok": 0.07,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "9": {
+      "issued_per_tok": 0.11,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "10": {
+      "issued_per_tok": 0.1,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "11": {
+      "issued_per_tok": 0.09,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.01,
+      "precision": 0.038
+     },
+     "12": {
+      "issued_per_tok": 0.11,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.029
+     },
+     "13": {
+      "issued_per_tok": 0.11,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.01,
+      "precision": 0.03
+     },
+     "14": {
+      "issued_per_tok": 0.13,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.025
+     },
+     "15": {
+      "issued_per_tok": 0.18,
+      "hits_per_tok": 0.06,
+      "misses_per_tok": 0.09,
+      "precision": 0.343
+     },
+     "16": {
+      "issued_per_tok": 0.08,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "17": {
+      "issued_per_tok": 0.17,
+      "hits_per_tok": 0.08,
+      "misses_per_tok": 0.13,
+      "precision": 0.48
+     },
+     "18": {
+      "issued_per_tok": 0.78,
+      "hits_per_tok": 0.46,
+      "misses_per_tok": 0.57,
+      "precision": 0.587
+     },
+     "19": {
+      "issued_per_tok": 0.41,
+      "hits_per_tok": 0.21,
+      "misses_per_tok": 0.27,
+      "precision": 0.514
+     },
+     "20": {
+      "issued_per_tok": 0.11,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.015
+     },
+     "21": {
+      "issued_per_tok": 0.16,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.01
+     },
+     "22": {
+      "issued_per_tok": 0.18,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "23": {
+      "issued_per_tok": 0.13,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.012
+     },
+     "24": {
+      "issued_per_tok": 0.12,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.014
+     },
+     "25": {
+      "issued_per_tok": 0.1,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.01,
+      "precision": 0.016
+     },
+     "26": {
+      "issued_per_tok": 0.11,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.015
+     },
+     "27": {
+      "issued_per_tok": 0.08,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.02
+     },
+     "28": {
+      "issued_per_tok": 0.14,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "29": {
+      "issued_per_tok": 0.32,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.09,
+      "precision": 0.237
+     },
+     "30": {
+      "issued_per_tok": 0.38,
+      "hits_per_tok": 0.22,
+      "misses_per_tok": 0.3,
+      "precision": 0.587
+     },
+     "31": {
+      "issued_per_tok": 0.27,
+      "hits_per_tok": 0.12,
+      "misses_per_tok": 0.15,
+      "precision": 0.432
+     },
+     "32": {
+      "issued_per_tok": 0.14,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.024
+     },
+     "33": {
+      "issued_per_tok": 0.12,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.013
+     },
+     "34": {
+      "issued_per_tok": 0.1,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.017
+     },
+     "35": {
+      "issued_per_tok": 0.11,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "36": {
+      "issued_per_tok": 0.09,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.019
+     },
+     "37": {
+      "issued_per_tok": 0.1,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.049
+     },
+     "38": {
+      "issued_per_tok": 0.07,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.048
+     },
+     "39": {
+      "issued_per_tok": 0.08,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.02
+     },
+     "40": {
+      "issued_per_tok": 0.14,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "41": {
+      "issued_per_tok": 0.08,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "42": {
+      "issued_per_tok": 0.1,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.016
+     },
+     "43": {
+      "issued_per_tok": 0.06,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "44": {
+      "issued_per_tok": 0.08,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "45": {
+      "issued_per_tok": 0.11,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.031
+     },
+     "46": {
+      "issued_per_tok": 0.03,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "47": {
+      "issued_per_tok": 0.07,
+      "hits_per_tok": 0.03,
+      "misses_per_tok": 0.08,
+      "precision": 0.381
+     }
+    },
+    "per_layer": {
+     "0": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "1": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "2": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.03
+     },
+     "3": {
+      "enabled": true,
+      "m": 4,
+      "tau": 0.02
+     },
+     "4": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.01
+     },
+     "5": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "6": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "7": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "8": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "9": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.005
+     },
+     "10": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "11": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "12": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "13": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.01
+     },
+     "14": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "15": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "16": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "17": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "18": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.0
+     },
+     "19": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "20": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "21": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "22": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "23": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "24": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.0
+     },
+     "25": {
+      "enabled": true,
+      "m": 8,
+      "tau": 0.005
+     },
+     "26": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "27": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "28": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "29": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.005
+     },
+     "30": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "31": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "32": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "33": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.005
+     },
+     "34": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "35": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "36": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "37": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "38": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "39": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "40": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "41": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.0
+     },
+     "42": {
+      "enabled": true,
+      "m": 12,
+      "tau": 0.005
+     },
+     "43": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "44": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "45": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.0
+     },
+     "46": {
+      "enabled": true,
+      "m": 10,
+      "tau": 0.01
+     },
+     "47": {
+      "enabled": true,
+      "m": 16,
+      "tau": 0.01
+     }
+    },
+    "target": ">=60% of max hideable",
+    "decoupled_estimate": {
+     "staged_mb_per_tok": 31.23,
+     "hidden_frac_of_max": 0.6006
+    }
+   },
+   "current_fixed_2k": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 4.69,
+       "issued_per_tok": 23.38,
+       "pf_hits_per_tok": 2.13,
+       "precision": 0.0912,
+       "hidden_frac_of_misses": 0.454,
+       "exposed_misses_per_tok": 2.56,
+       "prefetch_mb_per_tok": 30.62,
+       "exposed_miss_mb_per_tok": 3.36,
+       "total_ssd_mb_per_tok": 33.98
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 5.41,
+        "issued_per_tok": 23.09,
+        "pf_hits_per_tok": 2.5,
+        "precision": 0.1085,
+        "hidden_frac_of_misses": 0.4629,
+        "exposed_misses_per_tok": 2.91,
+        "prefetch_mb_per_tok": 30.24,
+        "exposed_miss_mb_per_tok": 3.81,
+        "total_ssd_mb_per_tok": 34.05
+       },
+       "scratch": {
+        "misses_per_tok": 3.98,
+        "issued_per_tok": 23.66,
+        "pf_hits_per_tok": 1.76,
+        "precision": 0.0743,
+        "hidden_frac_of_misses": 0.4419,
+        "exposed_misses_per_tok": 2.22,
+        "prefetch_mb_per_tok": 31.0,
+        "exposed_miss_mb_per_tok": 2.91,
+        "total_ssd_mb_per_tok": 33.91
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 31.09,
+       "issued_per_tok": 86.54,
+       "pf_hits_per_tok": 19.57,
+       "precision": 0.2261,
+       "hidden_frac_of_misses": 0.6293,
+       "exposed_misses_per_tok": 11.53,
+       "prefetch_mb_per_tok": 113.37,
+       "exposed_miss_mb_per_tok": 15.1,
+       "total_ssd_mb_per_tok": 128.47
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 30.72,
+        "issued_per_tok": 80.04,
+        "pf_hits_per_tok": 17.78,
+        "precision": 0.2222,
+        "hidden_frac_of_misses": 0.5788,
+        "exposed_misses_per_tok": 12.94,
+        "prefetch_mb_per_tok": 104.85,
+        "exposed_miss_mb_per_tok": 16.95,
+        "total_ssd_mb_per_tok": 121.8
+       },
+       "scratch": {
+        "misses_per_tok": 31.46,
+        "issued_per_tok": 93.05,
+        "pf_hits_per_tok": 21.35,
+        "precision": 0.2295,
+        "hidden_frac_of_misses": 0.6786,
+        "exposed_misses_per_tok": 10.11,
+        "prefetch_mb_per_tok": 121.89,
+        "exposed_miss_mb_per_tok": 13.25,
+        "total_ssd_mb_per_tok": 135.14
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 4.69,
+     "issued_per_tok": 23.38,
+     "pf_hits_per_tok": 2.13,
+     "precision": 0.0912,
+     "hidden_frac_of_misses": 0.454,
+     "exposed_misses_per_tok": 2.56,
+     "prefetch_mb_per_tok": 30.62,
+     "exposed_miss_mb_per_tok": 3.36,
+     "total_ssd_mb_per_tok": 33.98
+    },
+    "per_layer_expected": {
+     "4": {
+      "issued_per_tok": 1.24,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.001
+     },
+     "5": {
+      "issued_per_tok": 1.05,
+      "hits_per_tok": 0.1,
+      "misses_per_tok": 0.13,
+      "precision": 0.098
+     },
+     "6": {
+      "issued_per_tok": 1.09,
+      "hits_per_tok": 0.38,
+      "misses_per_tok": 0.49,
+      "precision": 0.346
+     },
+     "7": {
+      "issued_per_tok": 0.71,
+      "hits_per_tok": 0.22,
+      "misses_per_tok": 0.32,
+      "precision": 0.315
+     },
+     "8": {
+      "issued_per_tok": 0.41,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "9": {
+      "issued_per_tok": 0.61,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "10": {
+      "issued_per_tok": 0.69,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.005
+     },
+     "11": {
+      "issued_per_tok": 0.69,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.01,
+      "precision": 0.01
+     },
+     "12": {
+      "issued_per_tok": 0.77,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.006
+     },
+     "13": {
+      "issued_per_tok": 0.89,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.01,
+      "precision": 0.009
+     },
+     "14": {
+      "issued_per_tok": 0.5,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.007
+     },
+     "15": {
+      "issued_per_tok": 0.49,
+      "hits_per_tok": 0.07,
+      "misses_per_tok": 0.09,
+      "precision": 0.154
+     },
+     "16": {
+      "issued_per_tok": 0.4,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.004
+     },
+     "17": {
+      "issued_per_tok": 0.51,
+      "hits_per_tok": 0.1,
+      "misses_per_tok": 0.13,
+      "precision": 0.199
+     },
+     "18": {
+      "issued_per_tok": 1.22,
+      "hits_per_tok": 0.48,
+      "misses_per_tok": 0.57,
+      "precision": 0.396
+     },
+     "19": {
+      "issued_per_tok": 0.87,
+      "hits_per_tok": 0.23,
+      "misses_per_tok": 0.27,
+      "precision": 0.263
+     },
+     "20": {
+      "issued_per_tok": 0.47,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.004
+     },
+     "21": {
+      "issued_per_tok": 0.67,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.005
+     },
+     "22": {
+      "issued_per_tok": 0.77,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "23": {
+      "issued_per_tok": 0.56,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.003
+     },
+     "24": {
+      "issued_per_tok": 0.68,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.002
+     },
+     "25": {
+      "issued_per_tok": 0.67,
+      "hits_per_tok": 0.01,
+      "misses_per_tok": 0.01,
+      "precision": 0.01
+     },
+     "26": {
+      "issued_per_tok": 0.43,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.008
+     },
+     "27": {
+      "issued_per_tok": 0.39,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.004
+     },
+     "28": {
+      "issued_per_tok": 0.47,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "29": {
+      "issued_per_tok": 0.49,
+      "hits_per_tok": 0.08,
+      "misses_per_tok": 0.09,
+      "precision": 0.164
+     },
+     "30": {
+      "issued_per_tok": 0.82,
+      "hits_per_tok": 0.25,
+      "misses_per_tok": 0.3,
+      "precision": 0.3
+     },
+     "31": {
+      "issued_per_tok": 0.6,
+      "hits_per_tok": 0.14,
+      "misses_per_tok": 0.15,
+      "precision": 0.23
+     },
+     "32": {
+      "issued_per_tok": 0.37,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.009
+     },
+     "33": {
+      "issued_per_tok": 0.44,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.004
+     },
+     "34": {
+      "issued_per_tok": 0.5,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.003
+     },
+     "35": {
+      "issued_per_tok": 0.39,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "36": {
+      "issued_per_tok": 0.38,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.004
+     },
+     "37": {
+      "issued_per_tok": 0.38,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.013
+     },
+     "38": {
+      "issued_per_tok": 0.23,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.022
+     },
+     "39": {
+      "issued_per_tok": 0.26,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.013
+     },
+     "40": {
+      "issued_per_tok": 0.36,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.005
+     },
+     "41": {
+      "issued_per_tok": 0.27,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     },
+     "42": {
+      "issued_per_tok": 0.32,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.005
+     },
+     "43": {
+      "issued_per_tok": 0.32,
+      "hits_per_tok": 0.0,
+      "misses_per_tok": 0.0,
+      "precision": 0.0
+     }
+    },
+    "per_layer": {
+     "0": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "1": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "2": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "3": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "4": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "5": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "6": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "7": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "8": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "9": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "10": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "11": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "12": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "13": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "14": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "15": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "16": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "17": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "18": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "19": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "20": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "21": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "22": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "23": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "24": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "25": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "26": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "27": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "28": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "29": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "30": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "31": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "32": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "33": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "34": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "35": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "36": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "37": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "38": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "39": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "40": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "41": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "42": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "43": {
+      "enabled": true,
+      "m": 20,
+      "tau": 0.0
+     },
+     "44": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "45": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "46": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     },
+     "47": {
+      "enabled": false,
+      "m": 0,
+      "tau": null
+     }
+    }
+   },
+   "no_prefetch": {
+    "validation": {
+     "steady": {
+      "combined": {
+       "misses_per_tok": 4.69,
+       "issued_per_tok": 0.0,
+       "pf_hits_per_tok": 0.0,
+       "precision": null,
+       "hidden_frac_of_misses": 0.0,
+       "exposed_misses_per_tok": 4.69,
+       "prefetch_mb_per_tok": 0.0,
+       "exposed_miss_mb_per_tok": 6.15,
+       "total_ssd_mb_per_tok": 6.15
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 5.41,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 5.41,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 7.09,
+        "total_ssd_mb_per_tok": 7.09
+       },
+       "scratch": {
+        "misses_per_tok": 3.98,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 3.98,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 5.21,
+        "total_ssd_mb_per_tok": 5.21
+       }
+      }
+     },
+     "cold_fill": {
+      "combined": {
+       "misses_per_tok": 31.09,
+       "issued_per_tok": 0.0,
+       "pf_hits_per_tok": 0.0,
+       "precision": null,
+       "hidden_frac_of_misses": 0.0,
+       "exposed_misses_per_tok": 31.09,
+       "prefetch_mb_per_tok": 0.0,
+       "exposed_miss_mb_per_tok": 40.73,
+       "total_ssd_mb_per_tok": 40.73
+      },
+      "per_case": {
+       "edit-big": {
+        "misses_per_tok": 30.72,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 30.72,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 40.24,
+        "total_ssd_mb_per_tok": 40.24
+       },
+       "scratch": {
+        "misses_per_tok": 31.46,
+        "issued_per_tok": 0.0,
+        "pf_hits_per_tok": 0.0,
+        "precision": null,
+        "hidden_frac_of_misses": 0.0,
+        "exposed_misses_per_tok": 31.46,
+        "prefetch_mb_per_tok": 0.0,
+        "exposed_miss_mb_per_tok": 41.22,
+        "total_ssd_mb_per_tok": 41.22
+       }
+      }
+     }
+    },
+    "expected": {
+     "misses_per_tok": 4.69,
+     "issued_per_tok": 0.0,
+     "pf_hits_per_tok": 0.0,
+     "precision": null,
+     "hidden_frac_of_misses": 0.0,
+     "exposed_misses_per_tok": 4.69,
+     "prefetch_mb_per_tok": 0.0,
+     "exposed_miss_mb_per_tok": 6.15,
+     "total_ssd_mb_per_tok": 6.15
+    }
+   }
+  }
+ }
+}

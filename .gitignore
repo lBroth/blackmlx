@@ -1,0 +1,19 @@
+# Models, environments, caches — never committed
+models/
+.venv/
+.venv-demo/
+venv/
+*.egg-info/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Run artifacts (logs, benchmark dumps, captured traces)
+*.log
+**/results/
+**/ab/
+**/traces/
+bench/results_*.json
+ssd_testfile.bin
+*.bin
+e0/e0a/e0a_nax_bench

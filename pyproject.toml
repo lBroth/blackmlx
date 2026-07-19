@@ -1,0 +1,21 @@
+[project]
+name = "blackmlx"
+version = "0.1.0"
+description = "Stream MoE experts from SSD to run larger-than-RAM models on Apple Silicon, with exact output, on top of mlx-lm."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "mlx>=0.31.2",
+    "mlx-lm>=0.31.3",
+    "numpy>=1.26",
+    "huggingface_hub>=0.24",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = []
