@@ -61,11 +61,8 @@ def install_stream(arch, model, model_dir, cache_gb):
         return install_235b(model, ref, cache_gb=cache_gb)
     if arch == "qwen3_next":
         # native path: the core engine handles qwen3_next directly.
-        # prefetch defaults off: the A/B (bench/RESULTS.md) shows it does
-        # not speed up batch-1 decode; it is an SSD-wear lever, opt-in.
         import expert_stream_v1 as v1
-        return v1.ExpertStreamV1(model, ref, cache_gb=cache_gb,
-                                 lane="sync", prefetch="off", policy="frugal")
+        return v1.ExpertStreamV1(model, ref, cache_gb=cache_gb)
     raise SystemExit(f"[blackmlx] unsupported architecture: {arch!r}. "
                      "Supported: gpt_oss, qwen3_moe, qwen3_next.")
 
