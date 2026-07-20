@@ -41,7 +41,7 @@ ap.add_argument("--out", default=None)
 a = ap.parse_args()
 
 model, tok = load(a.model_dir, lazy=True)
-es = install_235b(model, a.model_dir, cache_gb=a.cache_gb, prefetch="off", verbose=True)
+es = install_235b(model, a.model_dir, cache_gb=a.cache_gb, verbose=True)
 print(f"[a2bench] label={a.label} layout={a.layout} "
       f"slots={es.slots_per_layer}/{es.num_experts}", flush=True)
 
