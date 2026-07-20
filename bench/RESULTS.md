@@ -36,7 +36,7 @@ Throughput is governed by expert-cache coverage. At high hit the workload is
 compute-bound; at low hit it is SSD-bandwidth-bound. Repeated A/B measurement
 (with mean and standard deviation) found that predictive prefetch and a
 sync-free decode lane do not improve batch-1 decode throughput at any tested
-coverage, so the engine keeps the simple exact path and prefetch defaults off.
+coverage, so both were removed and the engine is the exact reactive path only.
 The one lever that reliably raises speed is more cache coverage (more RAM).
 
 ## Reproduce
@@ -44,7 +44,6 @@ The one lever that reliably raises speed is more cache coverage (more RAM).
 ```
 make verify                     # exactness gate (needs an MXFP4 gpt_oss model)
 make bench                      # 120B decode/prefill/TTFT, 5 repeats + stddev
-make ab                         # A/B the levers on the 80B (needs the model)
 ```
 
 The 120B decode/prefill/TTFT figures are emitted by `bench/bench.py` with

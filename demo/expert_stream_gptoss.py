@@ -97,7 +97,7 @@ class ExpertStreamGptOss(v1.ExpertStreamV1):
             y = mx.concatenate(parts, axis=1)
         y = y * mx.expand_dims(expert_weights, axis=-1)
         y = y.sum(axis=-2)
-        if decode and not v1.NO_ASYNC:
+        if decode:
             mx.async_eval(y)
         return y
 
@@ -114,14 +114,12 @@ def install_120b(model, model_ref: str, cache_gb=30, verbose=True):
             blk.top_k = blk.num_experts_per_tok
             if not hasattr(blk, "sharding_group"):
                 blk.sharding_group = None
-    v1_q3n, v1_pb, v1_pl = v1.q3n, v1._patch_block_class, v1._patch_layer_class
+    v1_q3n, v1_pb = v1.q3n, v1._patch_block_class
     v1.q3n = _Shim
     v1._patch_block_class = _patch_mlp
-    v1._patch_layer_class = lambda cls: None
     try:
-        es = ExpertStreamGptOss(
-            model, model_ref, cache_gb=cache_gb, lane="sync",
-            prefetch="off", policy="legacy", verbose=verbose)
+        es = ExpertStreamGptOss(model, model_ref, cache_gb=cache_gb,
+                                verbose=verbose)
     finally:
-        v1.q3n, v1._patch_block_class, v1._patch_layer_class = v1_q3n, v1_pb, v1_pl
+        v1.q3n, v1._patch_block_class = v1_q3n, v1_pb
     return es
