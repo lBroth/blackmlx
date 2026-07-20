@@ -35,20 +35,17 @@ from mlx_lm.generate import stream_generate  # noqa: E402
 from mlx_lm.sample_utils import make_sampler  # noqa: E402
 
 
-def install(arch, model, model_dir, cache_gb, prefetch="off",
-            policy="frugal", lane="sync"):
+def install(arch, model, model_dir, cache_gb):
     ref = str(model_dir)
     if arch == "gpt_oss":
         from expert_stream_gptoss import install_120b
         return install_120b(model, ref, cache_gb=cache_gb, verbose=False)
     if arch == "qwen3_moe":
         from expert_stream_qwen3moe import install_235b
-        return install_235b(model, ref, cache_gb=cache_gb,
-                            prefetch=prefetch, verbose=False)
+        return install_235b(model, ref, cache_gb=cache_gb, verbose=False)
     if arch == "qwen3_next":
         import expert_stream_v1 as v1
-        return v1.ExpertStreamV1(model, ref, cache_gb=cache_gb, lane=lane,
-                                 prefetch=prefetch, policy=policy, verbose=False)
+        return v1.ExpertStreamV1(model, ref, cache_gb=cache_gb, verbose=False)
     raise SystemExit(f"unsupported arch {arch!r}")
 
 
@@ -100,27 +97,14 @@ def main():
                     help="untimed runs before measuring (cache warm)")
     ap.add_argument("--context", type=int, default=0,
                     help="pad the prompt to ~N tokens for a context-sweep point")
-    # A/B lever knobs (qwen3_next only)
-    ap.add_argument("--prefetch", default="off", choices=["auto", "on", "off"])
-    ap.add_argument("--policy", default="frugal",
-                    choices=["frugal", "balanced", "legacy"])
-    ap.add_argument("--lane", default="sync", choices=["sync", "opt"])
-    ap.add_argument("--no-async", action="store_true",
-                    help="disable per-layer async_eval pipelining (A/B)")
-    ap.add_argument("--label", default=None, help="tag for this A/B cell")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
-
-    if a.no_async:
-        import expert_stream_v1 as v1
-        v1.NO_ASYNC = True
 
     from blackmlx_demo import resolve_model, detect_arch
     model_dir = resolve_model(a.model)
     arch = detect_arch(model_dir)
     model, tokenizer = load(str(model_dir), lazy=True)
-    es = install(arch, model, model_dir, a.cache_gb,
-                 prefetch=a.prefetch, policy=a.policy, lane=a.lane)
+    es = install(arch, model, model_dir, a.cache_gb)
 
     base = ("Explain in depth how modern operating systems manage virtual "
             "memory, paging, and swap, with concrete examples. ")
@@ -138,8 +122,6 @@ def main():
 
     report = {
         "model": model_dir.name, "arch": arch, "cache_gb": a.cache_gb,
-        "label": a.label, "prefetch": a.prefetch, "policy": a.policy,
-        "lane": a.lane, "no_async": a.no_async,
         "gen_tokens": a.tokens, "prompt_tokens": len(ids), "repeats": a.repeats,
         "decode_tps": agg(runs, "decode_tps"),
         "prefill_tps": agg(runs, "prefill_tps"),

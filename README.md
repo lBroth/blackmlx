@@ -67,10 +67,10 @@ LRU simulator (`e1/e1_cache_sim.py`) estimates the hit rate for any cache size
 from a routing trace.
 
 At high hit rate the workload is compute-bound; at low hit rate it is
-SSD-bandwidth-bound. Repeated A/B measurement (`bench/RESULTS.md`) found that
-predictive prefetch and a sync-free decode lane do not improve batch-1 decode
-throughput, so blackmlx keeps the simple exact path. The one lever that reliably
-raises speed is **more cache coverage**, i.e. more RAM.
+SSD-bandwidth-bound. Repeated A/B measurement found that predictive prefetch and
+a sync-free decode lane do not improve batch-1 decode throughput at any tested
+coverage, so both were removed and blackmlx is the exact reactive path only. The
+one lever that reliably raises speed is **more cache coverage**, i.e. more RAM.
 
 ## Exactness
 

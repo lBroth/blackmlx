@@ -8,7 +8,7 @@ blackmlx streams Mixture-of-Experts (MoE) expert weights from SSD on demand,
 so a model whose expert pool is **larger than RAM** can run on Apple Silicon
 through [mlx-lm](https://github.com/ml-explore/mlx-lm). Non-expert weights stay
 resident; expert weights live on disk and are paged into a fixed set of GPU
-**slots** per layer, managed by an LRU cache with predictive prefetch.
+**slots** per layer, managed by a per-layer LRU cache, reactive fetch on miss.
 
 The defining property is **exactness**: the streamed forward pass produces
 outputs bit-identical to the fully-resident model's gather, because experts are
@@ -24,15 +24,16 @@ Reference results (M5 Pro, 48GB, measured):
 | Qwen3-235B-A22B (Q4) | 128 GB | ~2-3 (low-coverage regime) | ~80% | within envelope |
 
 Numbers are warm-cache decode throughput from `bench/bench.py` (repeats +
-stddev); see `bench/RESULTS.md`. Prefetch defaults off: it does not speed up
-batch-1 decode (it is exposed as an opt-in SSD-wear lever).
+stddev); see `bench/RESULTS.md`. Predictive prefetch and a sync-free decode lane
+were measured as nulls at batch 1 and removed; the engine is the exact reactive
+path only.
 
 ## Repository layout
 
 - `m1/` — `slab_index.py`, which maps each expert's tensors to
   `(file, offset, length)` for `pread` (shared by the engine).
 - `m2/` — the engine. `expert_stream_v1.py`: the exact check-before-gather
-  decode path for `qwen3_next`, with optional prefetch/policy.
+  decode path for `qwen3_next`.
 - `demo/` — per-architecture adapters and the one-command runner.
 - `bench/` — reproducible harness (`bench.py`) and `RESULTS.md`.
 - `e0/`, `e1/` — SSD-bandwidth ground truth and a trace-driven LRU cache
